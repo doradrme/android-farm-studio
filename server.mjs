@@ -1334,6 +1334,25 @@ async function installApkOnDevice(serial, localApkPath) {
   }
 }
 
+const activeProxySerials = new Set(); // Track devices with PC VPN proxy enabled for auto-cleanup on exit
+
+async function clearDeviceProxy(serial, port = PROXY_PORT) {
+  await runAdb(
+    [
+      '-s',
+      serial,
+      'shell',
+      'settings put global http_proxy :0; settings delete global http_proxy; settings delete global global_http_proxy_host; settings delete global global_http_proxy_port',
+    ],
+    10000
+  ).catch(() => {});
+  await runAdb(['-s', serial, 'reverse', '--remove', `tcp:${port}`], 5000).catch(() => {});
+  await runAdb(['-s', serial, 'reverse', '--remove', `tcp:${SOCKS_PORT}`], 5000).catch(() => {});
+  activeProxySerials.delete(serial);
+  publicIpCache.delete(serial);
+  deviceMetaCache.delete(serial);
+}
+
 async function executeActionOnDevice(serial, action, payload = {}) {
   switch (action) {
     case 'wifi_on':
@@ -1463,18 +1482,15 @@ async function executeActionOnDevice(serial, action, payload = {}) {
       await runAdb(['-s', serial, 'reverse', `tcp:${targetPort}`, `tcp:${targetPort}`], 10000);
       await runAdb(['-s', serial, 'reverse', `tcp:${SOCKS_PORT}`, `tcp:${SOCKS_PORT}`], 10000).catch(() => {});
       await runAdb(['-s', serial, 'shell', 'settings', 'put', 'global', 'http_proxy', `127.0.0.1:${targetPort}`], 10000);
+      activeProxySerials.add(serial);
       publicIpCache.delete(serial);
       deviceMetaCache.delete(serial);
       return `PC/VPN Proxy enabled (HTTP :${targetPort} + SOCKS5 :${SOCKS_PORT})`;
     }
     case 'pc_vpn_off': {
       const targetPort = Math.max(1, Math.min(65535, Number(payload.port) || PROXY_PORT));
-      await runAdb(['-s', serial, 'shell', 'settings', 'put', 'global', 'http_proxy', ':0'], 10000);
-      await runAdb(['-s', serial, 'reverse', '--remove', `tcp:${targetPort}`], 5000).catch(() => {});
-      await runAdb(['-s', serial, 'reverse', '--remove', `tcp:${SOCKS_PORT}`], 5000).catch(() => {});
-      publicIpCache.delete(serial);
-      deviceMetaCache.delete(serial);
-      return 'PC/VPN Proxy disabled';
+      await clearDeviceProxy(serial, targetPort);
+      return 'PC/VPN Proxy completely cleared';
     }
     case 'telegram_proxy': {
       const sPort = Math.max(1, Math.min(65535, Number(payload.socksPort) || SOCKS_PORT));
@@ -2109,15 +2125,43 @@ server.on('upgrade', (req, socket) => {
   }
 });
 
-process.on('SIGINT', () => {
+async function gracefulShutdown() {
+  console.log('\nStopping Android Farm Studio...');
   for (const b of deviceStreams.values()) b.stop();
+  if (activeProxySerials.size > 0) {
+    console.log(`Clearing USB proxy on ${activeProxySerials.size} device(s)...`);
+    await Promise.all(Array.from(activeProxySerials).map((s) => clearDeviceProxy(s)));
+  }
   process.exit(0);
+}
+
+process.on('SIGINT', gracefulShutdown);
+process.on('SIGTERM', gracefulShutdown);
+
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.log('');
+    console.log('==============================================================');
+    console.log(`  Android Farm Studio is ALREADY running on port ${PORT}!`);
+    console.log(`  Opening http://127.0.0.1:${PORT}/ ...`);
+    console.log('==============================================================');
+    if (IS_SEA || process.argv.includes('--open')) {
+      spawn('cmd', ['/c', 'start', '', `http://127.0.0.1:${PORT}/`], { windowsHide: true, detached: true });
+    }
+    console.log('  Press Enter to close this window...');
+    process.stdin.resume();
+    process.stdin.once('data', () => process.exit(0));
+  } else {
+    console.error('Server error:', err.message);
+    process.stdin.resume();
+    process.stdin.once('data', () => process.exit(1));
+  }
 });
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log('');
   console.log('==============================================================');
-  console.log('  Android Farm Studio v1.1.1  |  Copyright (c) 2026 dordar');
+  console.log('  Android Farm Studio v1.1.2  |  Copyright (c) 2026 dordar');
   console.log('==============================================================');
   console.log(`  Web Dashboard : http://127.0.0.1:${PORT}/`);
   console.log(`  HTTP Proxy    : 127.0.0.1:${PROXY_PORT} (PC Internet & VPN)`);
