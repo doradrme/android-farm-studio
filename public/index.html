@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Android Farm Studio — DeviceFarmer Bulk Control</title>
+  <title>Android Farm Studio — © dordar</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Tabler SVG Icon Sprite (same icon pack as DeviceFarmer) -->
+  <!-- Tabler SVG Icon Sprite -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
     <symbol id="ic-devices" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 4h2"/><path d="M12 17v.01"/></symbol>
     <symbol id="ic-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6l4 6l5 -4l-2 10h-14l-2 -10l5 4z"/></symbol>
@@ -15,7 +16,6 @@
     <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></symbol>
     <symbol id="ic-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol>
     <symbol id="ic-sidebar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M15 4v16"/></symbol>
-    <symbol id="ic-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></symbol>
     <symbol id="ic-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18l.01 0"/><path d="M9.172 15.172a4 4 0 0 1 5.656 0"/><path d="M6.343 12.343a8 8 0 0 1 11.314 0"/><path d="M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0"/></symbol>
     <symbol id="ic-bluetooth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l10 8l-5 4l0 -16l5 4l-10 8"/></symbol>
     <symbol id="ic-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2 -7h-4l-2 2h-3l2 -4l-2 -4h3l2 2h4l-2 -7h3z"/></symbol>
@@ -39,6 +39,7 @@
     <symbol id="ic-columns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/><circle cx="8" cy="6" r="1.5" fill="currentColor"/><circle cx="16" cy="12" r="1.5" fill="currentColor"/><circle cx="10" cy="18" r="1.5" fill="currentColor"/></symbol>
     <symbol id="ic-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/></symbol>
     <symbol id="ic-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 9l5 -5l5 5"/><path d="M12 4v12"/></symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4v12"/></symbol>
     <symbol id="ic-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13 -8z"/></symbol>
     <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10"/></symbol>
     <symbol id="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></symbol>
@@ -53,60 +54,65 @@
     <symbol id="ic-antenna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v8"/><path d="M16 4.5v7"/><path d="M12 5v16"/><path d="M8 5.5v5"/><path d="M4 6v4"/><path d="M20 8h-16"/></symbol>
     <symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></symbol>
     <symbol id="ic-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l11 -11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"/></symbol>
+    <symbol id="ic-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 17l0 .01"/><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/></symbol>
+    <symbol id="ic-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/></symbol>
+    <symbol id="ic-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/></symbol>
+    <symbol id="ic-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></symbol>
+    <symbol id="ic-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M5 6v.01"/><path d="M5 12v.01"/><path d="M5 18v.01"/></symbol>
   </svg>
 
-  <!-- Top Navigation Header -->
+  <!-- Top Header -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-logo">
-        <svg class="ic" width="20" height="20"><use href="#ic-devices"/></svg>
-      </div>
+      <img src="logo.jpg" alt="Android Farm Studio" class="brand-logo-img" />
       <div>
         <div class="brand-title">Android Farm Studio</div>
-        <div class="brand-sub"><span class="live-dot"></span> <span data-i18n="brandSub">استریم زنده ۳۰ FPS • Minitouch • © dordar</span></div>
+        <div class="brand-sub"><span class="live-dot"></span> <span data-i18n="brandSub">Live 30 FPS • Multi-Control • © dordar</span></div>
       </div>
     </div>
 
     <nav class="mode-switch">
       <button class="mode-btn active" data-view="grid">
-        <svg class="ic"><use href="#ic-devices"/></svg> <span data-i18n="tabGrid">صفحه دستگاه‌ها</span>
+        <svg class="ic"><use href="#ic-devices"/></svg> <span data-i18n="tabGrid">Devices</span>
       </button>
       <button class="mode-btn" data-view="master">
-        <svg class="ic"><use href="#ic-crown"/></svg> <span data-i18n="tabMaster">کنترل مادر (Master)</span>
+        <svg class="ic"><use href="#ic-crown"/></svg> <span data-i18n="tabMaster">Master Sync</span>
       </button>
     </nav>
 
     <div class="topbar-right">
-      <!-- Toggleable Per-Device CPU & RAM Monitor -->
-      <button id="sysStatsToggleBtn" class="btn btn-secondary btn-sm" title="CPU / RAM">
-        <svg class="ic"><use href="#ic-cpu"/></svg> <span data-i18n="devStatsBtn">مصرف گوشی‌ها</span>
+      <button id="sysStatsToggleBtn" class="btn btn-secondary btn-sm">
+        <svg class="ic"><use href="#ic-cpu"/></svg> <span data-i18n="devStatsBtn">CPU / RAM</span>
       </button>
 
-      <!-- Always-available Wake / Sleep buttons across ALL tabs -->
       <div class="btn-group">
         <button class="btn btn-success btn-sm" data-bulk="screen_on">
-          <svg class="ic"><use href="#ic-sun"/></svg> <span data-i18n="wakeAllBtn">روشن کردن صفحه</span>
+          <svg class="ic"><use href="#ic-sun"/></svg> <span data-i18n="wakeAllBtn">Wake</span>
         </button>
         <button class="btn btn-secondary btn-sm" data-bulk="screen_off">
           <svg class="ic"><use href="#ic-moon"/></svg>
         </button>
       </div>
 
-      <span id="selectedBadge" class="pill pill-primary">0 از 0</span>
+      <span id="selectedBadge" class="pill pill-primary">0 / 0</span>
 
-      <button id="langToggleBtn" class="btn btn-secondary btn-sm" title="Switch Language (FA / EN)" style="min-width:34px">EN</button>
-      <button id="themeToggleBtn" class="btn btn-secondary btn-sm" title="Day / Night Mode">
+      <button id="openHelpBtn" class="btn btn-secondary btn-sm">
+        <svg class="ic"><use href="#ic-help"/></svg> <span data-i18n="helpBtn">Help</span>
+      </button>
+      <button id="openDonateBtn" class="btn btn-donate btn-sm">
+        <svg class="ic"><use href="#ic-heart"/></svg> <span data-i18n="donateBtn">Support</span>
+      </button>
+
+      <button id="langToggleBtn" class="btn btn-secondary btn-sm" style="min-width:34px">فا</button>
+      <button id="themeToggleBtn" class="btn btn-secondary btn-sm">
         <svg class="ic" id="themeIcon"><use href="#ic-sun"/></svg>
       </button>
-      <button id="toggleSidebarBtn" class="btn btn-secondary btn-sm" title="نمایش/مخفی کردن پنل گروهی">
+      <button id="toggleSidebarBtn" class="btn btn-secondary btn-sm">
         <svg class="ic"><use href="#ic-sidebar"/></svg>
       </button>
-      <button id="refreshDevicesBtn" class="btn btn-secondary btn-sm" title="بروزرسانی لیست دستگاه‌ها">
+      <button id="refreshDevicesBtn" class="btn btn-secondary btn-sm">
         <svg class="ic"><use href="#ic-refresh"/></svg>
       </button>
-      <a href="http://127.0.0.1:7100/" class="btn btn-outline btn-sm">
-        STF <svg class="ic"><use href="#ic-external"/></svg>
-      </a>
     </div>
   </header>
 
@@ -115,81 +121,81 @@
     <!-- Bulk Operations Sidebar -->
     <aside id="bulkSidebar" class="sidebar">
       <div class="sidebar-header">
-        <span data-i18n="sidebarTitle">پنل مدیریت گروهی</span>
-        <span class="sidebar-sub" data-i18n="sidebarSub">اجرای همزمان</span>
+        <span data-i18n="sidebarTitle">Bulk Control Panel</span>
+        <span class="sidebar-sub" data-i18n="sidebarSub">Parallel actions</span>
       </div>
 
       <div class="sidebar-tabs">
-        <button class="stab active" data-stab="controls"><svg class="ic"><use href="#ic-wifi"/></svg> <span data-i18n="stabControls">اتصالات</span></button>
-        <button class="stab" data-stab="apps"><svg class="ic"><use href="#ic-apps"/></svg> <span data-i18n="stabApps">اپ‌ها</span></button>
-        <button class="stab" data-stab="clip"><svg class="ic"><use href="#ic-clipboard"/></svg> <span data-i18n="stabClip">کلیپ‌بورد</span></button>
-        <button class="stab" data-stab="tools"><svg class="ic"><use href="#ic-terminal"/></svg> <span data-i18n="stabTools">ابزارها</span></button>
+        <button class="stab active" data-stab="controls"><svg class="ic"><use href="#ic-wifi"/></svg> <span data-i18n="stabControls">Controls</span></button>
+        <button class="stab" data-stab="apps"><svg class="ic"><use href="#ic-apps"/></svg> <span data-i18n="stabApps">Apps</span></button>
+        <button class="stab" data-stab="clip"><svg class="ic"><use href="#ic-clipboard"/></svg> <span data-i18n="stabClip">Clipboard</span></button>
+        <button class="stab" data-stab="tools"><svg class="ic"><use href="#ic-terminal"/></svg> <span data-i18n="stabTools">Tools</span></button>
       </div>
 
       <div class="sidebar-body">
-        <!-- Sub-tab 1: Controls & Connectivity -->
+        <!-- Sub-tab 1: Controls -->
         <div id="stab-controls" class="stab-panel active">
           <div class="panel-group">
-            <div class="group-title" data-i18n="vpnTitle">اشتراک اینترنت و VPN کامپیوتر (USB Proxy)</div>
+            <div class="group-title" data-i18n="vpnTitle">Share PC Internet & VPN (USB Proxy)</div>
             <div class="row" style="margin-bottom:8px">
-              <span class="muted-label" data-i18n="portLabel">پورت:</span>
+              <span class="muted-label" data-i18n="portLabel">Port:</span>
               <input id="vpnProxyPort" type="number" class="input input-xs" value="8888" dir="ltr" />
             </div>
             <div class="row">
               <button id="pcVpnOnBtn" class="btn btn-success btn-xs" style="flex:1">
-                <svg class="ic"><use href="#ic-shield"/></svg> <span data-i18n="vpnOnBtn">فعال‌سازی VPN سیستم</span>
+                <svg class="ic"><use href="#ic-shield"/></svg> <span data-i18n="vpnOnBtn">Enable PC VPN</span>
               </button>
-              <button id="pcVpnOffBtn" class="btn btn-danger btn-xs" style="flex:1" data-i18n="vpnOffBtn">قطع پروکسی</button>
+              <button id="pcVpnOffBtn" class="btn btn-danger btn-xs" style="flex:1" data-i18n="vpnOffBtn">Disable Proxy</button>
             </div>
             <button id="telegramProxyBtn" class="btn btn-primary btn-xs" style="width:100%; margin-top:6px">
-              <svg class="ic"><use href="#ic-send"/></svg> <span data-i18n="tgProxyBtn">اعمال VPN روی تلگرام (SOCKS5 :8889)</span>
+              <svg class="ic"><use href="#ic-send"/></svg> <span data-i18n="tgProxyBtn">Apply VPN to Telegram (SOCKS5 :8889)</span>
             </button>
-            <p class="hint" data-i18n="vpnHint">پورت 8888 برای کروم و مرورگرهاست؛ برای تلگرام دکمه SOCKS5 را بزنید و در گوشی روی Connect بزنید.</p>
+            <p class="hint" data-i18n="vpnHint">Port 8888 routes Chrome & HTTP apps through your PC VPN. For Telegram, click SOCKS5 and tap Connect on the phone.</p>
           </div>
 
           <div class="panel-group">
-            <div class="group-title" data-i18n="togglesTitle">دسترسی‌ها و شبکه‌ها</div>
+            <div class="group-title" data-i18n="togglesTitle">Radios & Permissions</div>
             <div class="toggle-list">
               <div class="toggle-item">
-                <span class="row"><svg class="ic"><use href="#ic-wifi"/></svg> <span data-i18n="wifiLabel">وای‌فای</span></span>
+                <span class="row"><svg class="ic"><use href="#ic-wifi"/></svg> <span data-i18n="wifiLabel">Wi-Fi</span></span>
                 <div class="btn-group">
-                  <button class="btn btn-xs btn-success" data-bulk="wifi_on" data-i18n="onBtn">روشن</button>
-                  <button class="btn btn-xs btn-danger" data-bulk="wifi_off" data-i18n="offBtn">خاموش</button>
+                  <button class="btn btn-xs btn-success" data-bulk="wifi_on" data-i18n="onBtn">On</button>
+                  <button class="btn btn-xs btn-danger" data-bulk="wifi_off" data-i18n="offBtn">Off</button>
                 </div>
               </div>
               <div class="toggle-item">
-                <span class="row"><svg class="ic"><use href="#ic-bluetooth"/></svg> <span data-i18n="btLabel">بلوتوث</span></span>
+                <span class="row"><svg class="ic"><use href="#ic-bluetooth"/></svg> <span data-i18n="btLabel">Bluetooth</span></span>
                 <div class="btn-group">
-                  <button class="btn btn-xs btn-success" data-bulk="bluetooth_on" data-i18n="onBtn">روشن</button>
-                  <button class="btn btn-xs btn-danger" data-bulk="bluetooth_off" data-i18n="offBtn">خاموش</button>
+                  <button class="btn btn-xs btn-success" data-bulk="bluetooth_on" data-i18n="onBtn">On</button>
+                  <button class="btn btn-xs btn-danger" data-bulk="bluetooth_off" data-i18n="offBtn">Off</button>
                 </div>
               </div>
               <div class="toggle-item">
-                <span class="row"><svg class="ic"><use href="#ic-plane"/></svg> <span data-i18n="airLabel">حالت هواپیما</span></span>
+                <span class="row"><svg class="ic"><use href="#ic-plane"/></svg> <span data-i18n="airLabel">Airplane Mode</span></span>
                 <div class="btn-group">
-                  <button class="btn btn-xs btn-success" data-bulk="airplane_on" data-i18n="onBtn">روشن</button>
-                  <button class="btn btn-xs btn-danger" data-bulk="airplane_off" data-i18n="offBtn">خاموش</button>
+                  <button class="btn btn-xs btn-success" data-bulk="airplane_on" data-i18n="onBtn">On</button>
+                  <button class="btn btn-xs btn-danger" data-bulk="airplane_off" data-i18n="offBtn">Off</button>
                 </div>
               </div>
               <div class="toggle-item">
-                <span class="row"><svg class="ic"><use href="#ic-data"/></svg> <span data-i18n="dataLabel">دیتای موبایل</span></span>
+                <span class="row"><svg class="ic"><use href="#ic-data"/></svg> <span data-i18n="dataLabel">Mobile Data</span></span>
                 <div class="btn-group">
-                  <button class="btn btn-xs btn-success" data-bulk="data_on" data-i18n="onBtn">روشن</button>
-                  <button class="btn btn-xs btn-danger" data-bulk="data_off" data-i18n="offBtn">خاموش</button>
+                  <button class="btn btn-xs btn-success" data-bulk="data_on" data-i18n="onBtn">On</button>
+                  <button class="btn btn-xs btn-danger" data-bulk="data_off" data-i18n="offBtn">Off</button>
                 </div>
               </div>
               <div class="toggle-item">
-                <span class="row"><svg class="ic"><use href="#ic-rotate"/></svg> <span data-i18n="rotLabel">چرخش خودکار</span></span>
+                <span class="row"><svg class="ic"><use href="#ic-rotate"/></svg> <span data-i18n="rotLabel">Auto-Rotate</span></span>
                 <div class="btn-group">
-                  <button class="btn btn-xs btn-success" data-bulk="autorotate_on" data-i18n="onBtn">روشن</button>
-                  <button class="btn btn-xs btn-danger" data-bulk="autorotate_off" data-i18n="offBtn">خاموش</button>
+                  <button class="btn btn-xs btn-success" data-bulk="autorotate_on" data-i18n="onBtn">On</button>
+                  <button class="btn btn-xs btn-danger" data-bulk="autorotate_off" data-i18n="offBtn">Off</button>
                 </div>
               </div>
               <div class="toggle-item">
-                <span class="row"><svg class="ic"><use href="#ic-bulb"/></svg> <span data-i18n="awakeLabel">بیدار ماندن صفحه</span></span>
+                <span class="row"><svg class="ic"><use href="#ic-bulb"/></svg> <span data-i18n="awakeLabel">Stay Awake</span></span>
                 <div class="btn-group">
-                  <button class="btn btn-xs btn-success" data-bulk="stay_awake_on" data-i18n="onBtn">روشن</button>
-                  <button class="btn btn-xs btn-danger" data-bulk="stay_awake_off" data-i18n="offBtn">خاموش</button>
+                  <button class="btn btn-xs btn-success" data-bulk="stay_awake_on" data-i18n="onBtn">On</button>
+                  <button class="btn btn-xs btn-danger" data-bulk="stay_awake_off" data-i18n="offBtn">Off</button>
                 </div>
               </div>
             </div>
@@ -197,49 +203,49 @@
 
           <div class="panel-group">
             <div class="row" style="justify-content:space-between; margin-bottom:8px">
-              <div class="group-title" style="margin:0" data-i18n="wifiJoinTitle">اتصال همزمان به وای‌فای</div>
+              <div class="group-title" style="margin:0" data-i18n="wifiJoinTitle">Bulk Wi-Fi Connect</div>
               <button id="wifiScanBtn" class="btn btn-secondary btn-xs">
-                <svg class="ic"><use href="#ic-refresh"/></svg> <span data-i18n="wifiScanBtn">اسکن شبکه‌ها</span>
+                <svg class="ic"><use href="#ic-refresh"/></svg> <span data-i18n="wifiScanBtn">Scan</span>
               </button>
             </div>
             <div class="stack">
               <select id="wifiScanSelect" class="input input-xs hidden" dir="ltr"></select>
-              <input id="wifiSsid" type="text" class="input" data-i18n-ph="phSsid" placeholder="نام وای‌فای (SSID)" dir="ltr" />
-              <input id="wifiPass" type="text" class="input" data-i18n-ph="phPass" placeholder="رمز عبور" dir="ltr" />
+              <input id="wifiSsid" type="text" class="input" data-i18n-ph="phSsid" placeholder="Wi-Fi Name (SSID)" dir="ltr" />
+              <input id="wifiPass" type="text" class="input" data-i18n-ph="phPass" placeholder="Password" dir="ltr" />
               <button id="wifiConnectBtn" class="btn btn-primary btn-xs">
-                <svg class="ic"><use href="#ic-wifi"/></svg> <span data-i18n="wifiJoinBtn">اتصال همزمان</span>
+                <svg class="ic"><use href="#ic-wifi"/></svg> <span data-i18n="wifiJoinBtn">Connect All</span>
               </button>
             </div>
           </div>
 
           <div class="panel-group">
-            <div class="group-title">کلیدهای ناوبری و پاور</div>
+            <div class="group-title" data-i18n="navTitle">Navigation & Power</div>
             <div class="btn-grid-3">
               <button class="btn btn-secondary btn-xs" data-key="3"><svg class="ic"><use href="#ic-home"/></svg> Home</button>
               <button class="btn btn-secondary btn-xs" data-key="4"><svg class="ic"><use href="#ic-back"/></svg> Back</button>
               <button class="btn btn-secondary btn-xs" data-key="187"><svg class="ic"><use href="#ic-recents"/></svg> Recents</button>
-              <button class="btn btn-secondary btn-xs" data-key="24"><svg class="ic"><use href="#ic-vol-up"/></svg> صدا +</button>
-              <button class="btn btn-secondary btn-xs" data-key="25"><svg class="ic"><use href="#ic-vol-down"/></svg> صدا -</button>
+              <button class="btn btn-secondary btn-xs" data-key="24"><svg class="ic"><use href="#ic-vol-up"/></svg> Vol +</button>
+              <button class="btn btn-secondary btn-xs" data-key="25"><svg class="ic"><use href="#ic-vol-down"/></svg> Vol -</button>
               <button class="btn btn-secondary btn-xs" data-key="82"><svg class="ic"><use href="#ic-lock-open"/></svg> Unlock</button>
             </div>
             <button id="rebootBtn" class="btn btn-danger btn-xs" style="width:100%; margin-top:8px">
-              <svg class="ic"><use href="#ic-power"/></svg> ریستارت همزمان
+              <svg class="ic"><use href="#ic-power"/></svg> <span data-i18n="rebootBtn">Bulk Reboot</span>
             </button>
           </div>
 
           <div class="panel-group">
-            <div class="group-title">روشنایی صفحه (<span id="brightnessVal">160</span>)</div>
+            <div class="group-title"><span data-i18n="brightTitle">Screen Brightness</span> (<span id="brightnessVal">160</span>)</div>
             <div class="row">
               <input id="brightnessSlider" type="range" min="10" max="255" value="160" style="flex:1" />
-              <button id="applyBrightnessBtn" class="btn btn-primary btn-xs">اعمال</button>
+              <button id="applyBrightnessBtn" class="btn btn-primary btn-xs" data-i18n="applyBtn">Apply</button>
             </div>
           </div>
 
           <div class="panel-group">
-            <div class="group-title">باز کردن لینک همزمان</div>
+            <div class="group-title" data-i18n="openUrlTitle">Open URL on All</div>
             <div class="row">
               <input id="openUrlInput" type="text" class="input" placeholder="https://google.com" dir="ltr" />
-              <button id="openUrlBtn" class="btn btn-primary btn-xs">باز کن</button>
+              <button id="openUrlBtn" class="btn btn-primary btn-xs" data-i18n="openBtn">Open</button>
             </div>
           </div>
         </div>
@@ -247,34 +253,34 @@
         <!-- Sub-tab 2: Apps -->
         <div id="stab-apps" class="stab-panel">
           <div class="panel-group">
-            <div class="group-title" data-i18n="apkTitle">نصب همزمان APK</div>
+            <div class="group-title" data-i18n="apkTitle">Bulk APK Install</div>
             <div class="dropzone" id="apkDropzone">
               <input id="apkFileInput" type="file" accept=".apk" />
               <div class="row" style="justify-content:center">
                 <svg class="ic"><use href="#ic-upload"/></svg>
-                <span id="apkFileLabel" data-i18n="apkDrop">انتخاب فایل APK یا کشیدن به اینجا</span>
+                <span id="apkFileLabel" data-i18n="apkDrop">Select or drop .apk file here</span>
               </div>
             </div>
             <button id="installApkBtn" class="btn btn-primary btn-sm" style="width:100%; margin-top:8px">
-              <svg class="ic"><use href="#ic-upload"/></svg> <span data-i18n="apkInstallBtn">نصب همزمان روی انتخاب‌شده‌ها</span>
+              <svg class="ic"><use href="#ic-upload"/></svg> <span data-i18n="apkInstallBtn">Install APK on Selected</span>
             </button>
           </div>
 
           <div class="panel-group">
-            <div class="group-title" data-i18n="appsManageTitle">مدیریت اپ‌های نصبی و سیستمی (شامل کروم)</div>
+            <div class="group-title" data-i18n="appsManageTitle">Manage Installed & System Apps (incl. Chrome)</div>
             <div class="row">
               <input id="packageNameInput" type="text" class="input" placeholder="com.android.chrome" dir="ltr" />
-              <button id="loadPackagesBtn" class="btn btn-secondary btn-xs" data-i18n="listBtn">لیست</button>
+              <button id="loadPackagesBtn" class="btn btn-secondary btn-xs" data-i18n="listBtn">List</button>
             </div>
             <label class="row muted-label" style="margin-top:6px; cursor:pointer">
               <input id="allSystemAppsCheck" type="checkbox" />
-              <span data-i18n="allSysApps">نمایش همه پکیج‌های سیستمی</span>
+              <span data-i18n="allSysApps">Show all system packages</span>
             </label>
             <select id="packagesDropdown" class="input hidden" style="width:100%; margin-top:8px" dir="ltr"></select>
             <div class="btn-grid-3" style="margin-top:8px">
-              <button id="launchAppBtn" class="btn btn-success btn-xs"><svg class="ic"><use href="#ic-play"/></svg> <span data-i18n="launchBtn">اجرا</span></button>
-              <button id="clearAppBtn" class="btn btn-secondary btn-xs" data-i18n="clearBtn">پاک‌سازی</button>
-              <button id="uninstallAppBtn" class="btn btn-danger btn-xs"><svg class="ic"><use href="#ic-trash"/></svg> <span data-i18n="uninstallBtn">حذف</span></button>
+              <button id="launchAppBtn" class="btn btn-success btn-xs"><svg class="ic"><use href="#ic-play"/></svg> <span data-i18n="launchBtn">Launch</span></button>
+              <button id="clearAppBtn" class="btn btn-secondary btn-xs" data-i18n="clearBtn">Clear Data</button>
+              <button id="uninstallAppBtn" class="btn btn-danger btn-xs"><svg class="ic"><use href="#ic-trash"/></svg> <span data-i18n="uninstallBtn">Uninstall</span></button>
             </div>
           </div>
         </div>
@@ -282,17 +288,17 @@
         <!-- Sub-tab 3: Clipboard -->
         <div id="stab-clip" class="stab-panel">
           <div class="panel-group">
-            <div class="group-title" data-i18n="clipTitle">کلیپ‌بورد و تایپ همزمان (STFService)</div>
-            <textarea id="bulkTextInput" class="input textarea" rows="4" data-i18n-ph="phBulkText" placeholder="متن فارسی یا انگلیسی..."></textarea>
+            <div class="group-title" data-i18n="clipTitle">Bulk Clipboard & Typing</div>
+            <textarea id="bulkTextInput" class="input textarea" rows="4" data-i18n-ph="phBulkText" placeholder="Enter text or vless:// config..."></textarea>
             <div class="stack" style="margin-top:8px">
               <button id="sendClipPasteBtn" class="btn btn-primary btn-sm">
-                <svg class="ic"><use href="#ic-clipboard"/></svg> <span data-i18n="clipPasteBtn">کپی + پیست همزمان (فارسی/انگلیسی)</span>
+                <svg class="ic"><use href="#ic-clipboard"/></svg> <span data-i18n="clipPasteBtn">Copy + Paste to All (Unicode/RTL)</span>
               </button>
               <div class="row">
-                <button id="sendClipboardBtn" class="btn btn-secondary btn-xs" style="flex:1" data-i18n="clipOnlyBtn">فقط کپی در کلیپ‌بورد</button>
-                <button id="sendTextBtn" class="btn btn-secondary btn-xs" style="flex:1" data-i18n="typeOnlyBtn">تایپ مستقیم</button>
+                <button id="sendClipboardBtn" class="btn btn-secondary btn-xs" style="flex:1" data-i18n="clipOnlyBtn">Copy to Clipboard Only</button>
+                <button id="sendTextBtn" class="btn btn-secondary btn-xs" style="flex:1" data-i18n="typeOnlyBtn">Direct Type</button>
               </div>
-              <button class="btn btn-secondary btn-xs" data-key="66" data-i18n="enterBtn">ارسال کلید Enter</button>
+              <button class="btn btn-secondary btn-xs" data-key="66" data-i18n="enterBtn">Send Enter Key</button>
             </div>
           </div>
         </div>
@@ -300,68 +306,67 @@
         <!-- Sub-tab 4: Tools -->
         <div id="stab-tools" class="stab-panel">
           <div class="panel-group">
-            <div class="group-title" data-i18n="shotTitle">اسکرین‌شات همزمان</div>
+            <div class="group-title" data-i18n="shotTitle">Bulk Screenshot</div>
             <button id="bulkScreenshotBtn" class="btn btn-primary btn-sm" style="width:100%">
-              <svg class="ic"><use href="#ic-camera"/></svg> <span data-i18n="shotBtn">گرفتن اسکرین‌شات از همه</span>
+              <svg class="ic"><use href="#ic-camera"/></svg> <span data-i18n="shotBtn">Capture All Selected</span>
             </button>
             <div id="screenshotGallery" class="screenshot-gallery"></div>
           </div>
 
           <div class="panel-group">
-            <div class="group-title" data-i18n="adbTitle">اجرای دستور ADB Shell همزمان</div>
+            <div class="group-title" data-i18n="adbTitle">Bulk ADB Shell Command</div>
             <div class="row">
               <input id="adbShellInput" type="text" class="input" placeholder="adb shell command..." dir="ltr" />
-              <button id="runAdbShellBtn" class="btn btn-primary btn-xs" data-i18n="runBtn">اجرا</button>
+              <button id="runAdbShellBtn" class="btn btn-primary btn-xs" data-i18n="runBtn">Run</button>
             </div>
             <div class="quick-cmds">
-              <button class="chip" data-cmd="dumpsys battery | grep level">باتری</button>
-              <button class="chip" data-cmd="ip addr show wlan0 | grep inet">آی‌پی</button>
-              <button class="chip" data-cmd="pm list packages -3">اپ‌ها</button>
-              <button class="chip" data-cmd="wm size">رزولوشن</button>
+              <button class="chip" data-cmd="dumpsys battery | grep level" data-i18n="chipBat">Battery</button>
+              <button class="chip" data-cmd="ip addr show wlan0 | grep inet" data-i18n="chipIp">Wi-Fi IP</button>
+              <button class="chip" data-cmd="pm list packages -3" data-i18n="chipApps">Apps</button>
+              <button class="chip" data-cmd="wm size" data-i18n="chipRes">Resolution</button>
             </div>
           </div>
         </div>
       </div>
     </aside>
 
-    <!-- Main Live Stage -->
+    <!-- Main Stage -->
     <main class="stage">
-      <!-- Toolbar -->
       <div class="stage-toolbar">
         <div class="row" style="flex-wrap:wrap">
-          <button id="selectAllBtn" class="btn btn-primary btn-xs"><svg class="ic"><use href="#ic-check"/></svg> <span data-i18n="selectAll">انتخاب همه</span></button>
-          <button id="deselectAllBtn" class="btn btn-secondary btn-xs"><svg class="ic"><use href="#ic-x"/></svg> <span data-i18n="deselectAll">لغو</span></button>
+          <button id="selectAllBtn" class="btn btn-primary btn-xs"><svg class="ic"><use href="#ic-check"/></svg> <span data-i18n="selectAll">Select All</span></button>
+          <button id="deselectAllBtn" class="btn btn-secondary btn-xs"><svg class="ic"><use href="#ic-x"/></svg> <span data-i18n="deselectAll">Clear</span></button>
           <button id="filterOnlineBtn" class="status-pill status-online active">
-            <span class="dot dot-green"></span> <span data-i18n="onlineLbl">آنلاین</span> (<span id="onlineCount">0</span>)
+            <span class="dot dot-green"></span> <span data-i18n="onlineLbl">Online</span> (<span id="onlineCount">0</span>)
           </button>
           <button id="filterOfflineBtn" class="status-pill status-offline">
-            <span class="dot dot-gray"></span> <span data-i18n="offlineLbl">آفلاین</span> (<span id="offlineCount">0</span>)
+            <span class="dot dot-gray"></span> <span data-i18n="offlineLbl">Offline</span> (<span id="offlineCount">0</span>)
           </button>
-          <input id="deviceSearch" type="text" class="input input-xs" data-i18n-ph="phSearch" placeholder="جستجو شماره، نام یا سریال..." />
+          <input id="deviceSearch" type="text" class="input input-xs" data-i18n-ph="phSearch" placeholder="Search number, name or serial..." />
           <button id="openFieldsBtn" class="btn btn-secondary btn-xs">
-            <svg class="ic"><use href="#ic-columns"/></svg> <span data-i18n="fieldsBtn">فیلدها</span>
+            <svg class="ic"><use href="#ic-columns"/></svg> <span data-i18n="fieldsBtn">Fields</span>
           </button>
           <button id="resetNumbersBtn" class="btn btn-danger-soft btn-xs">
-            <svg class="ic"><use href="#ic-hash"/></svg> <span data-i18n="resetNumsBtn">ریست شماره‌ها</span>
+            <svg class="ic"><use href="#ic-hash"/></svg> <span data-i18n="resetNumsBtn">Reset #</span>
           </button>
         </div>
 
         <div class="row" style="flex-wrap:wrap">
-          <span class="muted-label" data-i18n="sizeLbl">سایز:</span>
-          <button class="btn btn-secondary btn-xs size-preset" data-size="175" data-i18n="sizeSm">کوچک</button>
-          <button class="btn btn-secondary btn-xs size-preset" data-size="245" data-i18n="sizeMd">متوسط</button>
-          <button class="btn btn-secondary btn-xs size-preset" data-size="345" data-i18n="sizeLg">بزرگ</button>
+          <span class="muted-label" data-i18n="sizeLbl">Size:</span>
+          <button class="btn btn-secondary btn-xs size-preset" data-size="175" data-i18n="sizeSm">S</button>
+          <button class="btn btn-secondary btn-xs size-preset" data-size="245" data-i18n="sizeMd">M</button>
+          <button class="btn btn-secondary btn-xs size-preset" data-size="345" data-i18n="sizeLg">L</button>
           <input id="cardSizeSlider" type="range" min="140" max="580" value="245" />
           <input id="cardSizeInput" type="number" min="140" max="580" value="245" class="input input-xs" style="width:62px; flex:none; text-align:center" dir="ltr" />
           <span class="muted-label">px</span>
         </div>
       </div>
 
-      <!-- VIEW 1: LIVE INTERACTIVE GRID -->
+      <!-- VIEW 1: LIVE GRID -->
       <section id="view-grid" class="view-panel active">
         <div id="devicesGrid" class="devices-grid"></div>
-        <div id="emptyDevices" class="empty-state hidden">
-          هیچ دستگاه اندرویدی متصل نیست. کابل USB را بررسی کنید و دکمه بروزرسانی را بزنید.
+        <div id="emptyDevices" class="empty-state hidden" data-i18n="emptyDevices">
+          No Android devices found. Connect devices via USB with USB Debugging enabled and click Refresh.
         </div>
       </section>
 
@@ -370,14 +375,14 @@
         <div class="master-bar">
           <label class="row">
             <svg class="ic" style="color:var(--primary)"><use href="#ic-crown"/></svg>
-            <strong>دستگاه مادر:</strong>
+            <strong data-i18n="masterLbl">Master Device:</strong>
             <select id="masterSelect" class="input input-xs"></select>
           </label>
           <label class="row" style="cursor:pointer">
             <input id="syncEnabledCheck" type="checkbox" checked />
-            <span>تکرار همزمان روی همه دستگاه‌های انتخاب‌شده</span>
+            <span data-i18n="syncCheckLbl">Mirror all actions to selected devices</span>
           </label>
-          <span id="syncTargetsBadge" class="pill pill-accent">0 هدف</span>
+          <span id="syncTargetsBadge" class="pill pill-accent">0 target(s)</span>
         </div>
 
         <div class="master-split">
@@ -396,96 +401,143 @@
               <button class="btn btn-secondary btn-xs" data-sync-key="82"><svg class="ic"><use href="#ic-lock-open"/></svg></button>
             </div>
             <div class="row" style="margin-top:8px">
-              <input id="masterTextInput" type="text" class="input input-xs" placeholder="ارسال متن فارسی/انگلیسی به مادر و پیروها (Enter)..." />
-              <button id="masterTextBtn" class="btn btn-primary btn-xs">ارسال</button>
+              <input id="masterTextInput" type="text" class="input input-xs" data-i18n-ph="phMasterText" placeholder="Send text to Master & Slaves (Enter)..." />
+              <button id="masterTextBtn" class="btn btn-primary btn-xs" data-i18n="sendBtn">Send</button>
             </div>
           </div>
 
           <div class="slaves-area">
-            <div class="group-title" style="margin-bottom:10px">پیش‌نمایش زنده دستگاه‌های پیرو (Slaves)</div>
+            <div class="group-title" style="margin-bottom:10px" data-i18n="slavesTitle">Live Slave Devices Preview</div>
             <div id="slavesGrid" class="slaves-grid"></div>
           </div>
         </div>
       </section>
 
-      <!-- Live Log Console -->
+      <!-- Live Console -->
       <section class="console-box">
         <div class="console-head">
-          <span data-i18n="consoleTitle">گزارش زنده عملیات • © dordar</span>
-          <button id="clearLogBtn" class="btn btn-secondary btn-xs" data-i18n="clearLogBtn">پاک کردن</button>
+          <span data-i18n="consoleTitle">Live Activity Console • Android Farm Studio v1.1.0 • © dordar</span>
+          <button id="clearLogBtn" class="btn btn-secondary btn-xs" data-i18n="clearLogBtn">Clear</button>
         </div>
         <div id="logOutput" class="console-body"></div>
       </section>
     </main>
   </div>
 
-  <!-- Interactive Zoom Modal -->
+  <!-- Full Device Inspector / Zoom Modal (Live Screen, File Explorer, Device Info, Logs) -->
   <div id="zoomModal" class="modal hidden">
     <div class="modal-backdrop" id="zoomBackdrop"></div>
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
       <div class="modal-head">
         <div id="zoomTitle" style="font-weight:700">Device</div>
+        <div class="insp-tabs">
+          <button class="itab active" data-itab="screen"><svg class="ic"><use href="#ic-devices"/></svg> <span data-i18n="inspScreen">Live Screen</span></button>
+          <button class="itab" data-itab="files"><svg class="ic"><use href="#ic-folder"/></svg> <span data-i18n="inspFiles">File Explorer</span></button>
+          <button class="itab" data-itab="info"><svg class="ic"><use href="#ic-info"/></svg> <span data-i18n="inspInfo">Device Info</span></button>
+          <button class="itab" data-itab="logs"><svg class="ic"><use href="#ic-list"/></svg> <span data-i18n="inspLogs">Logs (Logcat)</span></button>
+        </div>
         <div class="btn-group">
-          <button id="zoomWakeBtn" class="btn btn-success btn-xs"><svg class="ic"><use href="#ic-sun"/></svg> روشن</button>
-          <button id="zoomMakeMasterBtn" class="btn btn-primary btn-xs"><svg class="ic"><use href="#ic-crown"/></svg> مادر کن</button>
-          <a id="zoomStfLink" href="#" target="_blank" class="btn btn-outline btn-xs">STF <svg class="ic"><use href="#ic-external"/></svg></a>
+          <button id="zoomWakeBtn" class="btn btn-success btn-xs"><svg class="ic"><use href="#ic-sun"/></svg> <span data-i18n="wakeAllBtn">Wake</span></button>
+          <button id="zoomMakeMasterBtn" class="btn btn-primary btn-xs"><svg class="ic"><use href="#ic-crown"/></svg> <span data-i18n="makeMasterBtn">Set Master</span></button>
           <button id="zoomCloseBtn" class="btn btn-danger btn-xs"><svg class="ic"><use href="#ic-x"/></svg></button>
         </div>
       </div>
 
-      <div class="modal-body">
-        <div class="interactive-screen zoom-screen" id="zoomScreenWrap">
-          <canvas id="zoomCanvas"></canvas>
-          <div class="touch-dot hidden" id="zoomTouchDot"></div>
+      <div class="modal-body inspector-body">
+        <!-- Tab 1: Live Screen -->
+        <div id="itab-screen" class="itab-panel active">
+          <div class="interactive-screen zoom-screen" id="zoomScreenWrap">
+            <canvas id="zoomCanvas"></canvas>
+            <div class="touch-dot hidden" id="zoomTouchDot"></div>
+          </div>
+          <div class="zoom-controls">
+            <div class="btn-group" style="justify-content:center; flex-wrap:wrap">
+              <button class="btn btn-secondary btn-xs" data-zoom-key="4"><svg class="ic"><use href="#ic-back"/></svg> Back</button>
+              <button class="btn btn-primary btn-xs" data-zoom-key="3"><svg class="ic"><use href="#ic-home"/></svg> Home</button>
+              <button class="btn btn-secondary btn-xs" data-zoom-key="187"><svg class="ic"><use href="#ic-recents"/></svg> Recents</button>
+              <button class="btn btn-secondary btn-xs" data-zoom-key="26"><svg class="ic"><use href="#ic-power"/></svg></button>
+              <button class="btn btn-secondary btn-xs" data-zoom-key="24"><svg class="ic"><use href="#ic-vol-up"/></svg></button>
+              <button class="btn btn-secondary btn-xs" data-zoom-key="25"><svg class="ic"><use href="#ic-vol-down"/></svg></button>
+              <button class="btn btn-secondary btn-xs" data-zoom-key="82"><svg class="ic"><use href="#ic-lock-open"/></svg></button>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <input id="zoomTextInput" type="text" class="input input-xs" data-i18n-ph="phZoomText" placeholder="Send text to this device (Enter)..." />
+              <button id="zoomTextBtn" class="btn btn-primary btn-xs" data-i18n="sendBtn">Send</button>
+            </div>
+          </div>
         </div>
 
-        <div class="zoom-controls">
-          <div class="btn-group" style="justify-content:center; flex-wrap:wrap">
-            <button class="btn btn-secondary btn-xs" data-zoom-key="4"><svg class="ic"><use href="#ic-back"/></svg> Back</button>
-            <button class="btn btn-primary btn-xs" data-zoom-key="3"><svg class="ic"><use href="#ic-home"/></svg> Home</button>
-            <button class="btn btn-secondary btn-xs" data-zoom-key="187"><svg class="ic"><use href="#ic-recents"/></svg> Recents</button>
-            <button class="btn btn-secondary btn-xs" data-zoom-key="26"><svg class="ic"><use href="#ic-power"/></svg></button>
-            <button class="btn btn-secondary btn-xs" data-zoom-key="24"><svg class="ic"><use href="#ic-vol-up"/></svg></button>
-            <button class="btn btn-secondary btn-xs" data-zoom-key="25"><svg class="ic"><use href="#ic-vol-down"/></svg></button>
-            <button class="btn btn-secondary btn-xs" data-zoom-key="82"><svg class="ic"><use href="#ic-lock-open"/></svg></button>
+        <!-- Tab 2: File Explorer -->
+        <div id="itab-files" class="itab-panel">
+          <div class="row" style="margin-bottom:10px; width:100%">
+            <button id="filesUpBtn" class="btn btn-secondary btn-xs" data-i18n="filesUp">Up</button>
+            <input id="filesPathInput" type="text" class="input input-xs" value="/sdcard" dir="ltr" />
+            <button id="filesRefreshBtn" class="btn btn-secondary btn-xs" data-i18n="filesRefresh">Refresh</button>
+            <label class="btn btn-primary btn-xs" style="cursor:pointer">
+              <svg class="ic"><use href="#ic-upload"/></svg> <span data-i18n="filesUpload">Upload File</span>
+              <input id="filesUploadInput" type="file" style="display:none" />
+            </label>
           </div>
-          <div class="row" style="margin-top:8px">
-            <input id="zoomTextInput" type="text" class="input input-xs" placeholder="ارسال متن فارسی/انگلیسی به این گوشی (Enter)..." />
-            <button id="zoomTextBtn" class="btn btn-primary btn-xs">ارسال</button>
+          <div id="filesList" class="files-list"></div>
+        </div>
+
+        <!-- Tab 3: Device Info -->
+        <div id="itab-info" class="itab-panel">
+          <div id="deviceInfoGrid" class="info-grid"></div>
+        </div>
+
+        <!-- Tab 4: Logs (Logcat) -->
+        <div id="itab-logs" class="itab-panel">
+          <div class="row" style="margin-bottom:10px; width:100%; flex-wrap:wrap">
+            <select id="logsLevelSelect" class="input input-xs" style="flex:none; width:110px">
+              <option value="V">Verbose (V)</option>
+              <option value="D">Debug (D)</option>
+              <option value="I" selected>Info (I)</option>
+              <option value="W">Warn (W)</option>
+              <option value="E">Error (E)</option>
+            </select>
+            <input id="logsFilterInput" type="text" class="input input-xs" data-i18n-ph="phLogFilter" placeholder="Filter logs by keyword..." dir="ltr" />
+            <button id="logsRefreshBtn" class="btn btn-primary btn-xs" data-i18n="logsRefresh">Refresh</button>
+            <label class="row muted-label" style="cursor:pointer">
+              <input id="logsAutoCheck" type="checkbox" />
+              <span data-i18n="logsAuto">Auto</span>
+            </label>
+            <button id="logsClearBtn" class="btn btn-danger-soft btn-xs" data-i18n="logsClear">Clear</button>
           </div>
+          <pre id="logsOutput" class="logs-pre"></pre>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Edit Device Number, Name & Notes Modal -->
+  <!-- Edit Device Modal -->
   <div id="editLabelModal" class="modal hidden">
     <div class="modal-backdrop" id="editLabelBackdrop"></div>
     <div class="modal-dialog modal-sm">
       <div class="modal-head">
-        <span class="row"><svg class="ic"><use href="#ic-edit"/></svg> ویرایش مشخصات دستگاه</span>
+        <span class="row"><svg class="ic"><use href="#ic-edit"/></svg> <span data-i18n="editTitle">Edit Device Details</span></span>
         <button id="editLabelCloseBtn" class="btn btn-danger btn-xs"><svg class="ic"><use href="#ic-x"/></svg></button>
       </div>
       <div class="modal-body" style="padding:16px; align-items:stretch">
         <div class="stack">
-          <label class="muted-label">شماره دستگاه (از ۱):</label>
+          <label class="muted-label" data-i18n="editNumLbl">Device Number (from 1):</label>
           <input id="editNumInput" type="number" min="1" class="input" />
-          <label class="muted-label">نام دلخواه:</label>
-          <input id="editNameInput" type="text" class="input" placeholder="مثلاً گوشی اصلی، خط ۱..." />
-          <label class="muted-label">یادداشت (Notes):</label>
-          <input id="editNotesInput" type="text" class="input" placeholder="توضیح یا سیم‌کارت یا کاربرد..." />
-          <button id="saveLabelBtn" class="btn btn-primary btn-sm" style="margin-top:6px">ذخیره تغییرات</button>
+          <label class="muted-label" data-i18n="editNameLbl">Custom Name:</label>
+          <input id="editNameInput" type="text" class="input" />
+          <label class="muted-label" data-i18n="editNotesLbl">Notes:</label>
+          <input id="editNotesInput" type="text" class="input" />
+          <button id="saveLabelBtn" class="btn btn-primary btn-sm" style="margin-top:6px" data-i18n="saveBtn">Save Changes</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- STF-style Device Display Fields Selector Modal -->
+  <!-- Display Fields Selector Modal -->
   <div id="fieldsModal" class="modal hidden">
     <div class="modal-backdrop" id="fieldsBackdrop"></div>
     <div class="modal-dialog modal-md">
       <div class="modal-head">
-        <span class="row"><svg class="ic"><use href="#ic-columns"/></svg> انتخاب فیلدهای نمایشی کارت دستگاه‌ها</span>
+        <span class="row"><svg class="ic"><use href="#ic-columns"/></svg> <span data-i18n="fieldsModalTitle">Select Device Card Display Fields</span></span>
         <button id="fieldsCloseBtn" class="btn btn-danger btn-xs"><svg class="ic"><use href="#ic-x"/></svg></button>
       </div>
       <div class="modal-body" style="padding:16px; align-items:stretch">
@@ -494,8 +546,88 @@
           <button id="resetFieldsBtn" class="btn btn-danger-soft btn-xs">
             <svg class="ic"><use href="#ic-trash"/></svg> Reset
           </button>
-          <button id="fieldsDoneBtn" class="btn btn-primary btn-xs">تأیید و بستن</button>
+          <button id="fieldsDoneBtn" class="btn btn-primary btn-xs" data-i18n="doneBtn">Done</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help & USB Debugging Guide Modal -->
+  <div id="helpModal" class="modal hidden">
+    <div class="modal-backdrop" id="helpBackdrop"></div>
+    <div class="modal-dialog modal-md">
+      <div class="modal-head">
+        <span class="row"><svg class="ic"><use href="#ic-help"/></svg> <span data-i18n="helpTitle">Help & Getting Started</span></span>
+        <button id="helpCloseBtn" class="btn btn-danger btn-xs"><svg class="ic"><use href="#ic-x"/></svg></button>
+      </div>
+      <div class="modal-body help-body">
+        <h4 data-i18n="helpIntroTitle">What is Android Farm Studio?</h4>
+        <p data-i18n="helpIntroBody"></p>
+        <h4 data-i18n="helpUsbTitle">How to Enable USB Debugging on Android</h4>
+        <ol id="helpUsbList" class="help-list"></ol>
+        <h4 data-i18n="helpTipsTitle">Pro Tips</h4>
+        <ul id="helpTipsList" class="help-list"></ul>
+        <div class="copyright-note">Android Farm Studio v1.1.0 • Copyright © 2026 <b>dordar</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Support / Donate Modal (USDT BEP20 & TRC20) -->
+  <div id="donateModal" class="modal hidden">
+    <div class="modal-backdrop" id="donateBackdrop"></div>
+    <div class="modal-dialog modal-md">
+      <div class="modal-head">
+        <span class="row"><svg class="ic" style="color:#ec4899"><use href="#ic-heart"/></svg> <span data-i18n="donateTitle">Support Android Farm Studio</span></span>
+        <button id="donateCloseBtn" class="btn btn-danger btn-xs"><svg class="ic"><use href="#ic-x"/></svg></button>
+      </div>
+      <div class="modal-body" style="padding:18px; align-items:stretch; gap:14px">
+        <p class="muted-label" style="line-height:1.6" data-i18n="donateDesc"></p>
+        <div class="wallet-card">
+          <div class="wallet-label">USDT (BEP20 / BSC)</div>
+          <div class="row">
+            <code class="wallet-addr" dir="ltr">0xDbf449c8fB805802c68585208F6a540815e310c0</code>
+            <button class="btn btn-primary btn-xs copy-wallet-btn" data-addr="0xDbf449c8fB805802c68585208F6a540815e310c0" data-i18n="copyBtn">Copy</button>
+          </div>
+        </div>
+        <div class="wallet-card">
+          <div class="wallet-label">USDT (TRC20 / TRON)</div>
+          <div class="row">
+            <code class="wallet-addr" dir="ltr">TQBCFejSpHcy12zWUjmXFxooA3vJVSzc8X</code>
+            <button class="btn btn-primary btn-xs copy-wallet-btn" data-addr="TQBCFejSpHcy12zWUjmXFxooA3vJVSzc8X" data-i18n="copyBtn">Copy</button>
+          </div>
+        </div>
+        <div class="copyright-note">Thank you for supporting open-source work • © 2026 <b>dordar</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-Run Welcome & Quick Setup Modal -->
+  <div id="welcomeModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-head">
+        <span class="row">
+          <img src="logo.jpg" alt="" style="width:22px;height:22px;border-radius:6px" />
+          <span data-i18n="welcomeTitle">Welcome to Android Farm Studio</span>
+        </span>
+      </div>
+      <div class="modal-body" style="padding:18px; align-items:stretch; gap:12px">
+        <p class="muted-label" style="line-height:1.5" data-i18n="welcomeDesc"></p>
+        <div class="row" style="justify-content:space-between">
+          <strong data-i18n="welcomeLang">Language:</strong>
+          <div class="btn-group">
+            <button class="btn btn-primary btn-xs welcome-lang-btn" data-lang="en">English</button>
+            <button class="btn btn-secondary btn-xs welcome-lang-btn" data-lang="fa">فارسی</button>
+          </div>
+        </div>
+        <div class="row" style="justify-content:space-between">
+          <strong data-i18n="welcomeTheme">Theme:</strong>
+          <div class="btn-group">
+            <button class="btn btn-primary btn-xs welcome-theme-btn" data-theme-val="dark" data-i18n="themeDark">Dark</button>
+            <button class="btn btn-secondary btn-xs welcome-theme-btn" data-theme-val="light" data-i18n="themeLight">Light</button>
+          </div>
+        </div>
+        <button id="welcomeStartBtn" class="btn btn-success btn-sm" style="margin-top:8px" data-i18n="welcomeStart">Start Using Studio</button>
       </div>
     </div>
   </div>

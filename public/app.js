@@ -99,12 +99,12 @@ function summarizeResultsToast(toast, label, results) {
   const okCount = results.filter((r) => r.ok).length;
   const failCount = results.length - okCount;
   if (failCount === 0) {
-    toast.update(`✅ ${label} با موفقیت انجام شد`, `${okCount} دستگاه موفق`, 'success', 4500);
+    toast.update(t('doneOkTitle', { label }), t('doneOkDesc', { ok: okCount }), 'success', 4500);
   } else if (okCount === 0) {
-    const firstErr = results[0]?.error || 'خطای نامشخص';
-    toast.update(`❌ خطا در ${label}`, `${failCount} خطا — ${firstErr}`, 'error', 6500);
+    const firstErr = results[0]?.error || 'Unknown error';
+    toast.update(t('doneErrTitle', { label }), t('doneErrDesc', { fail: failCount, err: firstErr }), 'error', 6500);
   } else {
-    toast.update(`⚠️ ${label} نیمه‌تمام`, `${okCount} موفق، ${failCount} خطا (لاگ را ببینید)`, 'warn', 6000);
+    toast.update(t('donePartialTitle', { label }), t('donePartialDesc', { ok: okCount, fail: failCount }), 'warn', 6000);
   }
 }
 const syncEnabledCheck = document.getElementById('syncEnabledCheck');
@@ -318,11 +318,17 @@ function updateBadges() {
   const onlineCount = state.devices.filter((d) => d.state === 'device').length;
   const offlineCount = state.devices.length - onlineCount;
   const selCount = getSelectedSerials().length;
-  selectedBadge.textContent = `${selCount} از ${onlineCount}`;
+  selectedBadge.textContent = t('selectedCount', { sel: selCount, online: onlineCount });
   onlineCountEl.textContent = String(onlineCount);
   offlineCountEl.textContent = String(offlineCount);
-  syncTargetsBadge.textContent = `${getSyncTargets().length} دستگاه هدف`;
+  syncTargetsBadge.textContent = t('targetsCount', { n: getSyncTargets().length });
 }
+
+window.onLangChanged = function () {
+  updateBadges();
+  renderDevicesGrid();
+  renderSlavesPreview();
+};
 
 // ============================================================================
 // Interactive Touch / Swipe / Wheel binder (Grid Cards, Zoom Modal, Master)
@@ -607,7 +613,7 @@ function renderDevicesGrid() {
           </div>` : ''}
 
           <div class="interactive-screen card-screen" data-serial="${d.serial}">
-            ${isOnline ? `<canvas data-stream-serial="${d.serial}"></canvas><div class="touch-dot hidden"></div>` : `<div class="offline-overlay">دستگاه آفلاین<br/><span style="font-size:10px;font-weight:400">${d.serial}</span></div>`}
+            ${isOnline ? `<canvas data-stream-serial="${d.serial}"></canvas><div class="touch-dot hidden"></div>` : `<div class="offline-overlay">${t('offlineDevice')}<br/><span style="font-size:10px;font-weight:400">${d.serial}</span></div>`}
           </div>
 
           <div class="card-nav">
@@ -649,8 +655,8 @@ function renderDevicesGrid() {
       const startX = e.clientX;
       const startWidth = card.getBoundingClientRect().width;
       const onMove = (ev) => {
-        // In RTL, dragging left increases width (startX - ev.clientX)
-        const delta = startX - ev.clientX;
+        const isRtl = document.documentElement.dir === 'rtl';
+        const delta = isRtl ? startX - ev.clientX : ev.clientX - startX;
         const nextWidth = Math.max(140, Math.min(580, Math.round(startWidth + delta)));
         setCardSize(nextWidth);
       };
@@ -736,7 +742,7 @@ function renderSlavesPreview() {
   }
   const slaves = getSelectedSerials().filter((s) => s !== state.masterSerial);
   if (slaves.length === 0) {
-    slavesGrid.innerHTML = `<div class="hint">دستگاه پیروی دیگری انتخاب نشده است.</div>`;
+    slavesGrid.innerHTML = `<div class="hint">${t('noSlaves')}</div>`;
     return;
   }
   slavesGrid.innerHTML = slaves
@@ -772,33 +778,269 @@ function switchView(viewName) {
 }
 
 // ============================================================================
-// Interactive Zoom Modal
+// Device Inspector Modal (Live Screen, File Explorer, Device Info, Logs)
 // ============================================================================
 const zoomModal = document.getElementById('zoomModal');
 const zoomCanvas = document.getElementById('zoomCanvas');
 const zoomScreenWrap = document.getElementById('zoomScreenWrap');
 const zoomTouchDot = document.getElementById('zoomTouchDot');
 const zoomTextInput = document.getElementById('zoomTextInput');
+let logsAutoTimer = null;
+let currentFilesPath = '/sdcard';
 
 attachInteractiveScreen(zoomScreenWrap, zoomCanvas, zoomTouchDot, () =>
   state.zoomSerial ? [state.zoomSerial] : []
 );
 
+function switchInspectorTab(tabName) {
+  document.querySelectorAll('.itab').forEach((b) => b.classList.toggle('active', b.dataset.itab === tabName));
+  document.querySelectorAll('.itab-panel').forEach((p) => p.classList.toggle('active', p.id === `itab-${tabName}`));
+  if (tabName === 'files') loadDeviceFiles(currentFilesPath);
+  if (tabName === 'info') loadDeviceInfo();
+  if (tabName === 'logs') loadDeviceLogs();
+}
+
+document.querySelectorAll('.itab').forEach((btn) => {
+  btn.addEventListener('click', () => switchInspectorTab(btn.dataset.itab));
+});
+
 function openZoomModal(serial) {
   if (state.zoomSerial) detachCanvasFromStream(state.zoomSerial, zoomCanvas);
   state.zoomSerial = serial;
+  currentFilesPath = '/sdcard';
+  document.getElementById('filesPathInput').value = '/sdcard';
   const dev = state.devices.find((d) => d.serial === serial);
   document.getElementById('zoomTitle').textContent = `#${dev?.number || ''} ${getDeviceDisplayName(dev)} (${serial})`;
-  document.getElementById('zoomStfLink').href = `http://127.0.0.1:7100/#!/control/${encodeURIComponent(serial)}`;
   attachCanvasToStream(serial, zoomCanvas);
+  switchInspectorTab('screen');
   zoomModal.classList.remove('hidden');
 }
 
 function closeZoomModal() {
   if (state.zoomSerial) detachCanvasFromStream(state.zoomSerial, zoomCanvas);
+  if (logsAutoTimer) { clearInterval(logsAutoTimer); logsAutoTimer = null; }
+  document.getElementById('logsAutoCheck').checked = false;
   state.zoomSerial = null;
   zoomModal.classList.add('hidden');
 }
+
+// --- File Explorer ---
+async function loadDeviceFiles(dirPath) {
+  if (!state.zoomSerial) return;
+  currentFilesPath = dirPath || '/sdcard';
+  document.getElementById('filesPathInput').value = currentFilesPath;
+  const listEl = document.getElementById('filesList');
+  listEl.innerHTML = `<div style="padding:16px;color:var(--muted)">Loading...</div>`;
+  try {
+    const res = await fetch(`api/files/list/${encodeURIComponent(state.zoomSerial)}?path=${encodeURIComponent(currentFilesPath)}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    const entries = data.entries || [];
+    if (entries.length === 0) {
+      listEl.innerHTML = `<div style="padding:16px;color:var(--muted)">${t('filesEmpty')}</div>`;
+      return;
+    }
+    listEl.innerHTML = entries
+      .map((e) => {
+        const sizeStr = e.isDir ? 'DIR' : e.size > 1048576 ? `${(e.size / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(e.size / 1024))} KB`;
+        return `
+          <div class="file-row">
+            <div class="file-name ${e.isDir ? 'is-dir' : ''}" data-path="${e.fullPath}" data-dir="${e.isDir ? '1' : '0'}">
+              <svg class="ic"><use href="#${e.isDir ? 'ic-folder' : 'ic-file'}"/></svg>
+              <span>${e.name}</span>
+            </div>
+            <span class="file-meta">${sizeStr}</span>
+            <div class="btn-group">
+              ${e.isDir ? '' : `<a class="btn btn-secondary btn-xs" href="api/files/download/${encodeURIComponent(state.zoomSerial)}?path=${encodeURIComponent(e.fullPath)}" download="${e.name}"><svg class="ic"><use href="#ic-download"/></svg></a>`}
+              <button class="btn btn-danger-soft btn-xs file-del-btn" data-path="${e.fullPath}"><svg class="ic"><use href="#ic-trash"/></svg></button>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    listEl.querySelectorAll('.file-name[data-dir="1"]').forEach((el) => {
+      el.addEventListener('click', () => loadDeviceFiles(el.dataset.path));
+    });
+    listEl.querySelectorAll('.file-del-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const p = btn.dataset.path;
+        if (!confirm(t('deleteFileConfirm', { path: p }))) return;
+        try {
+          const r = await fetch(`api/files/delete/${encodeURIComponent(state.zoomSerial)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ remotePath: p }),
+          });
+          if (!r.ok) throw new Error('Delete failed');
+          showToast(t('fileDeleted', { path: p }), '', 'success', 3000);
+          loadDeviceFiles(currentFilesPath);
+        } catch (err) {
+          showToast('Error', err.message, 'error');
+        }
+      });
+    });
+  } catch (err) {
+    listEl.innerHTML = `<div style="padding:16px;color:#ef4444">${err.message}</div>`;
+  }
+}
+
+document.getElementById('filesUpBtn').addEventListener('click', () => {
+  const parts = currentFilesPath.replace(/\/+$/, '').split('/').filter(Boolean);
+  parts.pop();
+  loadDeviceFiles('/' + parts.join('/'));
+});
+document.getElementById('filesRefreshBtn').addEventListener('click', () => {
+  loadDeviceFiles(document.getElementById('filesPathInput').value.trim() || '/sdcard');
+});
+document.getElementById('filesPathInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') loadDeviceFiles(e.target.value.trim() || '/sdcard');
+});
+document.getElementById('filesUploadInput').addEventListener('change', async (e) => {
+  const file = e.target.files?.[0];
+  if (!file || !state.zoomSerial) return;
+  const toast = showToast(`Uploading ${file.name}...`, currentFilesPath, 'info', 0);
+  try {
+    const res = await fetch(`api/files/upload/${encodeURIComponent(state.zoomSerial)}`, {
+      method: 'POST',
+      headers: {
+        'X-Filename': encodeURIComponent(file.name),
+        'X-Remote-Dir': encodeURIComponent(currentFilesPath),
+      },
+      body: file,
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    toast.update(t('fileUploaded', { path: data.remotePath }), '', 'success', 3500);
+    loadDeviceFiles(currentFilesPath);
+  } catch (err) {
+    toast.update('Upload failed', err.message, 'error', 5000);
+  } finally {
+    e.target.value = '';
+  }
+});
+
+// --- Device Info ---
+async function loadDeviceInfo() {
+  if (!state.zoomSerial) return;
+  const grid = document.getElementById('deviceInfoGrid');
+  grid.innerHTML = `<div style="color:var(--muted)">Loading...</div>`;
+  try {
+    const res = await fetch(`api/device-info/${encodeURIComponent(state.zoomSerial)}`);
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.error);
+    const items = [
+      ['Serial', d.serial],
+      ['Model', d.model],
+      ['Product', d.product],
+      ['Manufacturer', d.manufacturer],
+      ['Android OS', d.androidVersion ? `Android ${d.androidVersion} (SDK ${d.sdk})` : '—'],
+      ['Screen', d.screen],
+      ['ABI / CPU', `${d.abi || '—'} / ${d.cpuPlatform || '—'}`],
+      ['Local Wi-Fi IP', d.network],
+      ['Public IP (Real)', d.publicIp],
+      ['Battery', d.battery != null ? `${d.battery}% (${d.batteryStatus || ''} • ${d.batteryHealth || ''} • ${d.batteryTemp || ''})` : '—'],
+      ['Carrier', d.carrier || '—'],
+      ['Notes', d.notes || '—'],
+      ['Build Fingerprint', d.fingerprint || '—'],
+      ['Storage (/data)', d.storage || '—'],
+      ['Memory (/proc/meminfo)', d.memory || '—'],
+    ];
+    grid.innerHTML = items
+      .map(([k, v]) => `<div class="info-card"><div class="info-key">${k}</div><div class="info-val">${v}</div></div>`)
+      .join('');
+  } catch (err) {
+    grid.innerHTML = `<div style="color:#ef4444">${err.message}</div>`;
+  }
+}
+
+// --- Live Logs (Logcat) ---
+let rawLogsCache = '';
+function renderFilteredLogs() {
+  const kw = document.getElementById('logsFilterInput').value.trim().toLowerCase();
+  const out = document.getElementById('logsOutput');
+  if (!kw) {
+    out.textContent = rawLogsCache;
+  } else {
+    out.textContent = rawLogsCache
+      .split(/\r?\n/)
+      .filter((l) => l.toLowerCase().includes(kw))
+      .join('\n');
+  }
+  out.scrollTop = out.scrollHeight;
+}
+
+async function loadDeviceLogs(clear = false) {
+  if (!state.zoomSerial) return;
+  const level = document.getElementById('logsLevelSelect').value;
+  try {
+    const res = await fetch(`api/logs/${encodeURIComponent(state.zoomSerial)}?level=${level}&lines=200${clear ? '&clear=1' : ''}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    rawLogsCache = data.logs || '';
+    renderFilteredLogs();
+  } catch (err) {
+    document.getElementById('logsOutput').textContent = `Error: ${err.message}`;
+  }
+}
+
+document.getElementById('logsRefreshBtn').addEventListener('click', () => loadDeviceLogs(false));
+document.getElementById('logsClearBtn').addEventListener('click', () => loadDeviceLogs(true));
+document.getElementById('logsLevelSelect').addEventListener('change', () => loadDeviceLogs(false));
+document.getElementById('logsFilterInput').addEventListener('input', renderFilteredLogs);
+document.getElementById('logsAutoCheck').addEventListener('change', (e) => {
+  if (logsAutoTimer) { clearInterval(logsAutoTimer); logsAutoTimer = null; }
+  if (e.target.checked) {
+    loadDeviceLogs(false);
+    logsAutoTimer = setInterval(() => loadDeviceLogs(false), 2500);
+  }
+});
+
+// --- Help, Donate & First-Run Welcome Modals ---
+const helpModal = document.getElementById('helpModal');
+document.getElementById('openHelpBtn').addEventListener('click', () => helpModal.classList.remove('hidden'));
+document.getElementById('helpCloseBtn').addEventListener('click', () => helpModal.classList.add('hidden'));
+document.getElementById('helpBackdrop').addEventListener('click', () => helpModal.classList.add('hidden'));
+
+const donateModal = document.getElementById('donateModal');
+document.getElementById('openDonateBtn').addEventListener('click', () => donateModal.classList.remove('hidden'));
+document.getElementById('donateCloseBtn').addEventListener('click', () => donateModal.classList.add('hidden'));
+document.getElementById('donateBackdrop').addEventListener('click', () => donateModal.classList.add('hidden'));
+document.querySelectorAll('.copy-wallet-btn').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.addr);
+      showToast(t('copiedToast'), btn.dataset.addr, 'success', 3500);
+    } catch {
+      showToast('Copy', btn.dataset.addr, 'info', 4000);
+    }
+  });
+});
+
+const welcomeModal = document.getElementById('welcomeModal');
+if (localStorage.getItem('af_welcomed') !== '1') {
+  welcomeModal.classList.remove('hidden');
+}
+document.querySelectorAll('.welcome-lang-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    window.applyLang(btn.dataset.lang);
+    document.querySelectorAll('.welcome-lang-btn').forEach((b) => {
+      b.className = `btn btn-xs welcome-lang-btn ${b.dataset.lang === btn.dataset.lang ? 'btn-primary' : 'btn-secondary'}`;
+    });
+  });
+});
+document.querySelectorAll('.welcome-theme-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    applyTheme(btn.dataset.themeVal);
+    document.querySelectorAll('.welcome-theme-btn').forEach((b) => {
+      b.className = `btn btn-xs welcome-theme-btn ${b.dataset.themeVal === btn.dataset.themeVal ? 'btn-primary' : 'btn-secondary'}`;
+    });
+  });
+});
+document.getElementById('welcomeStartBtn').addEventListener('click', () => {
+  localStorage.setItem('af_welcomed', '1');
+  welcomeModal.classList.add('hidden');
+});
 
 document.getElementById('zoomCloseBtn').addEventListener('click', closeZoomModal);
 document.getElementById('zoomBackdrop').addEventListener('click', closeZoomModal);
@@ -873,9 +1115,10 @@ document.getElementById('saveLabelBtn').addEventListener('click', async () => {
     if (!res.ok) throw new Error('Save failed');
     closeEditLabelModal();
     await fetchDevices();
-    log('مشخصات دستگاه ذخیره شد.', 'ok');
+    log(t('savedDetails'), 'ok');
+    showToast(t('savedDetails'), '', 'success', 3000);
   } catch (err) {
-    log(`خطا در ذخیره: ${err.message}`, 'err');
+    log(`Error: ${err.message}`, 'err');
   }
 });
 
@@ -951,12 +1194,12 @@ masterTextInput.addEventListener('keydown', (e) => {
 async function runBulkAction(action, payload = {}, label = action) {
   const serials = getSelectedSerials();
   if (serials.length === 0) {
-    showToast('دستگاهی انتخاب نشده', 'ابتدا حداقل یک دستگاه را تیک بزنید.', 'warn');
-    log('ابتدا حداقل یک دستگاه را انتخاب کنید!', 'err');
+    showToast(t('noDeviceSelTitle'), t('noDeviceSelDesc'), 'warn');
+    log(t('noDeviceSelDesc'), 'err');
     return null;
   }
-  const toast = showToast(`در حال اجرای ${label}...`, `روی ${serials.length} دستگاه`, 'info', 0);
-  log(`اجرای «${label}» روی ${serials.length} دستگاه...`, 'info');
+  const toast = showToast(t('runningLabel', { label }), t('onDevicesCount', { n: serials.length }), 'info', 0);
+  log(`${t('runningLabel', { label })} (${serials.length})`, 'info');
   try {
     const res = await fetch('api/bulk/action', {
       method: 'POST',
@@ -972,8 +1215,8 @@ async function runBulkAction(action, payload = {}, label = action) {
     }
     return data;
   } catch (err) {
-    log(`خطا در ${label}: ${err.message}`, 'err');
-    toast.update(`خطا در ${label}`, err.message, 'error', 5500);
+    log(`${label}: ${err.message}`, 'err');
+    toast.update(t('doneErrTitle', { label }), err.message, 'error', 5500);
     return null;
   }
 }
@@ -994,7 +1237,7 @@ document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
   bulkSidebar.classList.toggle('hidden');
 });
 document.getElementById('refreshDevicesBtn').addEventListener('click', () => {
-  showToast('در حال بروزرسانی...', 'بررسی دستگاه‌ها و آی‌پی واقعی', 'info', 2500);
+  showToast(t('refreshingTitle'), t('refreshingDesc'), 'info', 2500);
   fetchDevices(false, true);
 });
 
@@ -1030,15 +1273,15 @@ filterOfflineBtn.addEventListener('click', () => {
 });
 
 document.getElementById('resetNumbersBtn').addEventListener('click', async () => {
-  if (!confirm('شماره همه دستگاه‌های آنلاین از ۱ مرتب شود و دستگاه‌های آفلاین قدیمی پاک شوند؟')) return;
+  if (!confirm(t('resetConfirm'))) return;
   try {
     const res = await fetch('api/devices/reset-numbers', { method: 'POST' });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Reset failed');
-    showToast('شماره‌ها بازنشانی شد', `${data.count} دستگاه آنلاین از ۱ شماره‌گذاری شدند.`, 'success');
+    showToast(t('resetDoneTitle'), t('resetDoneDesc', { n: data.count }), 'success');
     await fetchDevices(false, false);
   } catch (err) {
-    showToast('خطا در ریست شماره‌ها', err.message, 'error');
+    showToast('Error', err.message, 'error');
   }
 });
 
@@ -1067,14 +1310,14 @@ syncEnabledCheck.addEventListener('change', updateBadges);
 // PC / VPN Share Proxy + Telegram SOCKS5
 document.getElementById('pcVpnOnBtn').addEventListener('click', () => {
   const port = Number(document.getElementById('vpnProxyPort').value) || 8888;
-  runBulkAction('pc_vpn_on', { port }, `VPN سیستم (:${port})`);
+  runBulkAction('pc_vpn_on', { port }, `PC VPN (:${port})`);
 });
 document.getElementById('pcVpnOffBtn').addEventListener('click', () => {
   const port = Number(document.getElementById('vpnProxyPort').value) || 8888;
-  runBulkAction('pc_vpn_off', { port }, 'قطع پروکسی سیستم');
+  runBulkAction('pc_vpn_off', { port }, 'Disable Proxy');
 });
 document.getElementById('telegramProxyBtn').addEventListener('click', () => {
-  runBulkAction('telegram_proxy', { socksPort: 8889 }, 'پروکسی تلگرام (SOCKS5)');
+  runBulkAction('telegram_proxy', { socksPort: 8889 }, 'Telegram SOCKS5');
 });
 
 document.querySelectorAll('[data-bulk]').forEach((btn) => {
@@ -1087,8 +1330,8 @@ document.querySelectorAll('[data-key]').forEach((btn) => {
 // Wi-Fi Scan & Connect
 document.getElementById('wifiScanBtn').addEventListener('click', async () => {
   const serial = getSelectedSerials()[0] || state.masterSerial;
-  if (!serial) return log('دستگاهی متصل نیست.', 'err');
-  log('در حال اسکن شبکه‌های وای‌فای...', 'info');
+  if (!serial) return showToast(t('noDeviceSelTitle'), t('noDeviceSelDesc'), 'warn');
+  log(t('scanningWifi'), 'info');
   try {
     const res = await fetch(`api/wifi/scan/${encodeURIComponent(serial)}`);
     const data = await res.json();
@@ -1096,12 +1339,13 @@ document.getElementById('wifiScanBtn').addEventListener('click', async () => {
     const sel = document.getElementById('wifiScanSelect');
     const nets = data.networks || [];
     sel.innerHTML =
-      `<option value="">-- انتخاب شبکه (${nets.length} مورد) --</option>` +
+      `<option value="">-- (${nets.length}) --</option>` +
       nets.map((n) => `<option value="${n}">${n}</option>`).join('');
     sel.classList.remove('hidden');
-    log(`${nets.length} شبکه وای‌فای پیدا شد.`, 'ok');
+    log(t('wifiFound', { n: nets.length }), 'ok');
+    showToast(t('wifiFound', { n: nets.length }), '', 'success', 3000);
   } catch (err) {
-    log(`خطا در اسکن وای‌فای: ${err.message}`, 'err');
+    log(`Wi-Fi scan: ${err.message}`, 'err');
   }
 });
 document.getElementById('wifiScanSelect').addEventListener('change', (e) => {
@@ -1111,7 +1355,7 @@ document.getElementById('wifiScanSelect').addEventListener('change', (e) => {
 document.getElementById('wifiConnectBtn').addEventListener('click', () => {
   const ssid = document.getElementById('wifiSsid').value.trim();
   const password = document.getElementById('wifiPass').value;
-  if (!ssid) return log('نام وای‌فای را وارد کنید.', 'err');
+  if (!ssid) return showToast(t('enterSsid'), '', 'warn');
   runBulkAction('wifi_connect', { ssid, password }, `Wi-Fi (${ssid})`);
 });
 
@@ -1124,14 +1368,14 @@ document.getElementById('applyBrightnessBtn').addEventListener('click', () => {
 });
 
 document.getElementById('rebootBtn').addEventListener('click', () => {
-  if (confirm('همه دستگاه‌های انتخاب‌شده ریستارت شوند؟')) {
+  if (confirm(t('rebootConfirm'))) {
     runBulkAction('reboot', {}, 'Reboot');
   }
 });
 
 document.getElementById('openUrlBtn').addEventListener('click', () => {
   const url = document.getElementById('openUrlInput').value.trim();
-  if (!url) return log('آدرس لینک را وارد کنید.', 'err');
+  if (!url) return showToast(t('enterUrl'), '', 'warn');
   runBulkAction('open_url', { url }, 'Open URL');
 });
 
@@ -1141,17 +1385,17 @@ apkFileInput.addEventListener('change', () => {
   const f = apkFileInput.files?.[0];
   document.getElementById('apkFileLabel').textContent = f
     ? `${f.name} (${(f.size / 1024 / 1024).toFixed(1)} MB)`
-    : 'انتخاب فایل APK یا کشیدن به اینجا';
+    : t('apkDrop');
 });
 
 document.getElementById('installApkBtn').addEventListener('click', async () => {
   const file = apkFileInput.files?.[0];
   const serials = getSelectedSerials();
-  if (!file) return showToast('فایلی انتخاب نشده', 'ابتدا یک فایل .apk انتخاب کنید.', 'warn');
-  if (serials.length === 0) return showToast('دستگاهی انتخاب نشده', 'ابتدا دستگاه‌ها را تیک بزنید.', 'warn');
+  if (!file) return showToast(t('noApkTitle'), t('noApkDesc'), 'warn');
+  if (serials.length === 0) return showToast(t('noDeviceSelTitle'), t('noDeviceSelDesc'), 'warn');
 
-  const toast = showToast(`در حال نصب ${file.name}...`, `روی ${serials.length} دستگاه — لطفاً صبر کنید`, 'info', 0);
-  log(`در حال ارسال و نصب ${file.name} روی ${serials.length} دستگاه...`, 'info');
+  const toast = showToast(t('installingApk', { name: file.name }), t('pleaseWait', { n: serials.length }), 'info', 0);
+  log(`${t('installingApk', { name: file.name })} (${serials.length})`, 'info');
   try {
     const res = await fetch('api/bulk/install-apk', {
       method: 'POST',
@@ -1164,17 +1408,17 @@ document.getElementById('installApkBtn').addEventListener('click', async () => {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Install failed');
     logResults(`Install ${file.name}`, data.results || []);
-    summarizeResultsToast(toast, `نصب ${file.name}`, data.results || []);
+    summarizeResultsToast(toast, `Install ${file.name}`, data.results || []);
   } catch (err) {
-    log(`خطا در نصب APK: ${err.message}`, 'err');
-    toast.update(`خطا در نصب ${file.name}`, err.message, 'error', 6000);
+    log(`Install APK: ${err.message}`, 'err');
+    toast.update(t('doneErrTitle', { label: file.name }), err.message, 'error', 6000);
   }
 });
 
 // Packages (includes Chrome & launchable system apps by default!)
 document.getElementById('loadPackagesBtn').addEventListener('click', async () => {
   const serial = getSelectedSerials()[0] || state.masterSerial;
-  if (!serial) return log('دستگاهی متصل نیست.', 'err');
+  if (!serial) return showToast(t('noDeviceSelTitle'), t('noDeviceSelDesc'), 'warn');
   const allMode = document.getElementById('allSystemAppsCheck').checked ? 'all' : 'launchable';
   try {
     const res = await fetch(`api/packages/${encodeURIComponent(serial)}?mode=${allMode}`);
@@ -1182,12 +1426,13 @@ document.getElementById('loadPackagesBtn').addEventListener('click', async () =>
     if (!res.ok) throw new Error(data.error);
     const dd = document.getElementById('packagesDropdown');
     dd.innerHTML =
-      `<option value="">-- انتخاب اپ (${data.packages.length} مورد) --</option>` +
+      `<option value="">-- (${data.packages.length}) --</option>` +
       data.packages.map((p) => `<option value="${p}">${p}</option>`).join('');
     dd.classList.remove('hidden');
-    log(`${data.packages.length} اپ بارگذاری شد.`, 'ok');
+    log(t('appsLoaded', { n: data.packages.length }), 'ok');
+    showToast(t('appsLoaded', { n: data.packages.length }), '', 'success', 3000);
   } catch (err) {
-    log(`خطا در دریافت لیست اپ‌ها: ${err.message}`, 'err');
+    log(`Apps list: ${err.message}`, 'err');
   }
 });
 document.getElementById('packagesDropdown').addEventListener('change', (e) => {
@@ -1195,18 +1440,18 @@ document.getElementById('packagesDropdown').addEventListener('change', (e) => {
 });
 document.getElementById('launchAppBtn').addEventListener('click', () => {
   const packageName = document.getElementById('packageNameInput').value.trim();
-  if (!packageName) return log('نام پکیج را وارد کنید.', 'err');
+  if (!packageName) return showToast(t('enterPkg'), '', 'warn');
   runBulkAction('launch_app', { packageName }, `Launch ${packageName}`);
 });
 document.getElementById('clearAppBtn').addEventListener('click', () => {
   const packageName = document.getElementById('packageNameInput').value.trim();
-  if (!packageName) return log('نام پکیج را وارد کنید.', 'err');
+  if (!packageName) return showToast(t('enterPkg'), '', 'warn');
   runBulkAction('clear_app', { packageName }, `Clear ${packageName}`);
 });
 document.getElementById('uninstallAppBtn').addEventListener('click', () => {
   const packageName = document.getElementById('packageNameInput').value.trim();
-  if (!packageName) return log('نام پکیج را وارد کنید.', 'err');
-  if (confirm(`اپ ${packageName} از همه دستگاه‌های انتخاب‌شده حذف شود؟`)) {
+  if (!packageName) return showToast(t('enterPkg'), '', 'warn');
+  if (confirm(t('uninstallConfirm', { pkg: packageName }))) {
     runBulkAction('uninstall_app', { packageName }, `Uninstall ${packageName}`);
   }
 });
@@ -1214,26 +1459,26 @@ document.getElementById('uninstallAppBtn').addEventListener('click', () => {
 // Clipboard
 document.getElementById('sendClipPasteBtn').addEventListener('click', () => {
   const text = document.getElementById('bulkTextInput').value;
-  if (!text) return log('متنی وارد نشده است.', 'err');
+  if (!text) return showToast(t('enterText'), '', 'warn');
   runBulkAction('clipboard_paste', { text }, 'Copy + Paste');
 });
 document.getElementById('sendClipboardBtn').addEventListener('click', () => {
   const text = document.getElementById('bulkTextInput').value;
-  if (!text) return log('متنی وارد نشده است.', 'err');
+  if (!text) return showToast(t('enterText'), '', 'warn');
   runBulkAction('clipboard', { text }, 'Clipboard');
 });
 document.getElementById('sendTextBtn').addEventListener('click', () => {
   const text = document.getElementById('bulkTextInput').value;
-  if (!text) return log('متنی وارد نشده است.', 'err');
+  if (!text) return showToast(t('enterText'), '', 'warn');
   runBulkAction('text', { text }, 'Input Text');
 });
 
 // Screenshots
 document.getElementById('bulkScreenshotBtn').addEventListener('click', async () => {
   const serials = getSelectedSerials();
-  if (serials.length === 0) return showToast('دستگاهی انتخاب نشده', 'ابتدا دستگاه‌ها را انتخاب کنید.', 'warn');
-  const toast = showToast('در حال گرفتن اسکرین‌شات...', `از ${serials.length} دستگاه`, 'info', 0);
-  log(`گرفتن اسکرین‌شات از ${serials.length} دستگاه...`, 'info');
+  if (serials.length === 0) return showToast(t('noDeviceSelTitle'), t('noDeviceSelDesc'), 'warn');
+  const toast = showToast(t('capturingShots'), t('onDevicesCount', { n: serials.length }), 'info', 0);
+  log(`${t('capturingShots')} (${serials.length})`, 'info');
   try {
     const res = await fetch('api/bulk/screenshot', {
       method: 'POST',
@@ -1249,16 +1494,16 @@ document.getElementById('bulkScreenshotBtn').addEventListener('click', async () 
           <div class="shot-item">
             <img src="${r.url.replace(/^\//, '')}" alt="${r.serial}" />
             <div style="font-size:10px; color:var(--muted)">${getDeviceLabelShort(r.serial)}</div>
-            <a href="${r.url.replace(/^\//, '')}" download="${r.filename}">دانلود</a>
+            <a href="${r.url.replace(/^\//, '')}" download="${r.filename}">${t('downloadLbl')}</a>
           </div>
         `
       )
       .join('');
     logResults('Screenshot', data.results || []);
-    summarizeResultsToast(toast, 'اسکرین‌شات همزمان', data.results || []);
+    summarizeResultsToast(toast, t('shotsLabel'), data.results || []);
   } catch (err) {
-    log(`خطا در اسکرین‌شات: ${err.message}`, 'err');
-    toast.update('خطا در اسکرین‌شات', err.message, 'error', 5000);
+    log(`Screenshot: ${err.message}`, 'err');
+    toast.update('Error', err.message, 'error', 5000);
   }
 });
 

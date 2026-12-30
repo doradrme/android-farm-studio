@@ -1692,6 +1692,151 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    // File Explorer: list directory
+    if (pathname.startsWith('/api/files/list/') && req.method === 'GET') {
+      const serial = decodeURIComponent(pathname.slice('/api/files/list/'.length));
+      const dirPath = parsedUrl.searchParams.get('path') || '/sdcard';
+      const safeDir = dirPath.startsWith('/') ? dirPath : '/' + dirPath;
+      try {
+        const quoted = escapeShellSingleQuote(safeDir);
+        const out = await runAdb(['-s', serial, 'shell', `ls -la ${quoted} 2>/dev/null || ls -l ${quoted}`], 10000);
+        const entries = [];
+        for (const rawLine of out.split(/\r?\n/)) {
+          const line = rawLine.trim();
+          if (!line || line.startsWith('total ')) continue;
+          // Standard ls -la format: drwxrwx--x 2 root sdcard_rw 4096 2026-01-01 12:00 Name
+          const m = line.match(/^([dl\-])[rwxstST\-]{9}\S*\s+\d*\s*\S+\s+\S+\s+(\d+)?\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})?\s*(.+)$/);
+          if (!m) continue;
+          const typeChar = m[1];
+          const size = m[2] ? Number(m[2]) : 0;
+          const date = m[3] || '';
+          let name = (m[4] || '').trim();
+          if (typeChar === 'l' && name.includes(' -> ')) name = name.split(' -> ')[0].trim();
+          if (!name || name === '.' || name === '..') continue;
+          entries.push({
+            name,
+            isDir: typeChar === 'd' || typeChar === 'l',
+            size,
+            date,
+            fullPath: safeDir.replace(/\/+$/, '') + '/' + name,
+          });
+        }
+        entries.sort((a, b) => (a.isDir === b.isDir ? a.name.localeCompare(b.name) : a.isDir ? -1 : 1));
+        sendJson(res, 200, { serial, path: safeDir, entries });
+      } catch (err) {
+        sendJson(res, 500, { error: err.message });
+      }
+      return;
+    }
+
+    // File Explorer: download file
+    if (pathname.startsWith('/api/files/download/') && req.method === 'GET') {
+      const serial = decodeURIComponent(pathname.slice('/api/files/download/'.length));
+      const remotePath = parsedUrl.searchParams.get('path') || '';
+      if (!remotePath) return sendJson(res, 400, { error: 'path required' });
+      const base = path.basename(remotePath).replace(/[^a-zA-Z0-9._-]/g, '_') || 'file.bin';
+      const localTmp = path.join(os.tmpdir(), `af_dl_${Date.now()}_${base}`);
+      try {
+        await runAdb(['-s', serial, 'pull', remotePath, localTmp], 60000);
+        const data = fs.readFileSync(localTmp);
+        fs.unlink(localTmp, () => {});
+        res.writeHead(200, {
+          'Content-Type': 'application/octet-stream',
+          'Content-Disposition': `attachment; filename="${base}"`,
+          'Content-Length': data.length,
+        });
+        res.end(data);
+      } catch (err) {
+        fs.unlink(localTmp, () => {});
+        sendJson(res, 500, { error: err.message });
+      }
+      return;
+    }
+
+    // File Explorer: upload file
+    if (pathname.startsWith('/api/files/upload/') && req.method === 'POST') {
+      const serial = decodeURIComponent(pathname.slice('/api/files/upload/'.length));
+      const dirPath = decodeURIComponent(String(req.headers['x-remote-dir'] || '/sdcard/Download'));
+      const rawName = decodeURIComponent(String(req.headers['x-filename'] || 'upload.bin'));
+      const safeName = path.basename(rawName) || 'upload.bin';
+      const localTmp = path.join(os.tmpdir(), `af_up_${Date.now()}_${safeName.replace(/[^a-zA-Z0-9._-]/g, '_')}`);
+      try {
+        const buf = await readRawBody(req);
+        fs.writeFileSync(localTmp, buf);
+        const remoteDest = dirPath.replace(/\/+$/, '') + '/' + safeName;
+        await runAdb(['-s', serial, 'push', localTmp, remoteDest], 120000);
+        fs.unlink(localTmp, () => {});
+        sendJson(res, 200, { ok: true, remotePath: remoteDest });
+      } catch (err) {
+        fs.unlink(localTmp, () => {});
+        sendJson(res, 500, { error: err.message });
+      }
+      return;
+    }
+
+    // File Explorer: delete file/folder
+    if (pathname.startsWith('/api/files/delete/') && req.method === 'POST') {
+      const serial = decodeURIComponent(pathname.slice('/api/files/delete/'.length));
+      const { remotePath } = await readJsonBody(req);
+      if (!remotePath || remotePath === '/' || remotePath === '/sdcard') {
+        return sendJson(res, 400, { error: 'Invalid path' });
+      }
+      try {
+        await runAdb(['-s', serial, 'shell', `rm -rf ${escapeShellSingleQuote(remotePath)}`], 15000);
+        sendJson(res, 200, { ok: true });
+      } catch (err) {
+        sendJson(res, 500, { error: err.message });
+      }
+      return;
+    }
+
+    // Detailed Device Info
+    if (pathname.startsWith('/api/device-info/') && req.method === 'GET') {
+      const serial = decodeURIComponent(pathname.slice('/api/device-info/'.length));
+      try {
+        const meta = await getDeviceMeta(serial, true);
+        const extraCmd = [
+          'getprop ro.build.fingerprint',
+          'echo "---DF---"',
+          'df -h /data 2>/dev/null || df /data',
+          'echo "---MEM---"',
+          'head -n 3 /proc/meminfo',
+        ].join('; ');
+        const extra = await runAdb(['-s', serial, 'shell', extraCmd], 6000).catch(() => '');
+        const [fp = '', rest = ''] = extra.split('---DF---');
+        const [dfOut = '', memOut = ''] = rest.split('---MEM---');
+        sendJson(res, 200, {
+          ...meta,
+          fingerprint: fp.trim(),
+          storage: dfOut.trim(),
+          memory: memOut.trim(),
+        });
+      } catch (err) {
+        sendJson(res, 500, { error: err.message });
+      }
+      return;
+    }
+
+    // Live Device Logs (logcat)
+    if (pathname.startsWith('/api/logs/') && req.method === 'GET') {
+      const serial = decodeURIComponent(pathname.slice('/api/logs/'.length));
+      const lines = Math.max(50, Math.min(500, Number(parsedUrl.searchParams.get('lines') || 150)));
+      const level = String(parsedUrl.searchParams.get('level') || 'V').toUpperCase();
+      const clear = parsedUrl.searchParams.get('clear') === '1';
+      try {
+        if (clear) {
+          await runAdb(['-s', serial, 'logcat', '-c'], 5000).catch(() => {});
+          return sendJson(res, 200, { serial, logs: '' });
+        }
+        const filterSpec = ['V', 'D', 'I', 'W', 'E'].includes(level) ? `*:${level}` : '*:V';
+        const out = await runAdb(['-s', serial, 'logcat', '-d', '-t', String(lines), '-v', 'time', filterSpec], 10000);
+        sendJson(res, 200, { serial, logs: out });
+      } catch (err) {
+        sendJson(res, 500, { error: err.message });
+      }
+      return;
+    }
+
     if (pathname.startsWith('/api/wifi/scan/') && req.method === 'GET') {
       const serial = decodeURIComponent(pathname.slice('/api/wifi/scan/'.length));
       try {
@@ -1949,8 +2094,19 @@ process.on('SIGINT', () => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Android Farm Studio (© dordar) running at http://127.0.0.1:${PORT}/ (ADB: ${ADB})`);
-  // Ensure ADB daemon is running in standalone mode
+  console.log('');
+  console.log('==============================================================');
+  console.log('  Android Farm Studio v1.1.0  |  Copyright (c) 2026 dordar');
+  console.log('==============================================================');
+  console.log(`  Web Dashboard : http://127.0.0.1:${PORT}/`);
+  console.log(`  HTTP Proxy    : 127.0.0.1:${PROXY_PORT} (PC Internet & VPN)`);
+  console.log(`  SOCKS5 Proxy  : 127.0.0.1:${SOCKS_PORT} (Telegram & SOCKS5)`);
+  console.log(`  ADB Binary    : ${ADB}`);
+  console.log('--------------------------------------------------------------');
+  console.log('  Keep this window open while using Android Farm Studio.');
+  console.log('  Press Ctrl+C or close this window to stop the server.');
+  console.log('==============================================================');
+  console.log('');
   runAdb(['start-server'], 8000).catch(() => {});
   if (IS_SEA || process.argv.includes('--open')) {
     spawn('cmd', ['/c', 'start', '', `http://127.0.0.1:${PORT}/`], { windowsHide: true, detached: true });

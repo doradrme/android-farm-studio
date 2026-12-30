@@ -1,12 +1,193 @@
-// Android Farm Studio — Bilingual i18n (FA / EN) — Copyright © dordar
+// Android Farm Studio v1.1.0 — Full Bilingual i18n (Default: EN, plus FA) — Copyright © 2026 dordar
 (function () {
   const DICT = {
+    en: {
+      brandSub: 'Live 30 FPS • Multi-Control • © dordar',
+      tabGrid: 'Devices',
+      tabMaster: 'Master Sync',
+      devStatsBtn: 'CPU / RAM',
+      wakeAllBtn: 'Wake',
+      helpBtn: 'Help',
+      donateBtn: 'Support',
+      sidebarTitle: 'Bulk Control Panel',
+      sidebarSub: 'Parallel actions',
+      stabControls: 'Controls',
+      stabApps: 'Apps',
+      stabClip: 'Clipboard',
+      stabTools: 'Tools',
+      vpnTitle: 'Share PC Internet & VPN (USB Proxy)',
+      portLabel: 'Port:',
+      vpnOnBtn: 'Enable PC VPN',
+      vpnOffBtn: 'Disable Proxy',
+      tgProxyBtn: 'Apply VPN to Telegram (SOCKS5 :8889)',
+      vpnHint: 'Port 8888 routes Chrome & HTTP apps through your PC VPN. For Telegram, click SOCKS5 and tap Connect on the phone.',
+      togglesTitle: 'Radios & Permissions',
+      wifiLabel: 'Wi-Fi',
+      btLabel: 'Bluetooth',
+      airLabel: 'Airplane Mode',
+      dataLabel: 'Mobile Data',
+      rotLabel: 'Auto-Rotate',
+      awakeLabel: 'Stay Awake',
+      onBtn: 'On',
+      offBtn: 'Off',
+      wifiJoinTitle: 'Bulk Wi-Fi Connect',
+      wifiScanBtn: 'Scan',
+      wifiJoinBtn: 'Connect All',
+      navTitle: 'Navigation & Power',
+      rebootBtn: 'Bulk Reboot',
+      brightTitle: 'Screen Brightness',
+      applyBtn: 'Apply',
+      openUrlTitle: 'Open URL on All',
+      openBtn: 'Open',
+      apkTitle: 'Bulk APK Install',
+      apkDrop: 'Select or drop .apk file here',
+      apkInstallBtn: 'Install APK on Selected',
+      appsManageTitle: 'Manage Installed & System Apps (incl. Chrome)',
+      listBtn: 'List',
+      allSysApps: 'Show all system packages',
+      launchBtn: 'Launch',
+      clearBtn: 'Clear Data',
+      uninstallBtn: 'Uninstall',
+      clipTitle: 'Bulk Clipboard & Typing',
+      clipPasteBtn: 'Copy + Paste to All (Unicode/RTL)',
+      clipOnlyBtn: 'Copy to Clipboard Only',
+      typeOnlyBtn: 'Direct Type',
+      enterBtn: 'Send Enter Key',
+      shotTitle: 'Bulk Screenshot',
+      shotBtn: 'Capture All Selected',
+      adbTitle: 'Bulk ADB Shell Command',
+      runBtn: 'Run',
+      chipBat: 'Battery',
+      chipIp: 'Wi-Fi IP',
+      chipApps: 'Apps',
+      chipRes: 'Resolution',
+      selectAll: 'Select All',
+      deselectAll: 'Clear',
+      onlineLbl: 'Online',
+      offlineLbl: 'Offline',
+      fieldsBtn: 'Fields',
+      resetNumsBtn: 'Reset #',
+      sizeLbl: 'Size:',
+      sizeSm: 'S',
+      sizeMd: 'M',
+      sizeLg: 'L',
+      masterLbl: 'Master Device:',
+      syncCheckLbl: 'Mirror all actions to selected devices',
+      slavesTitle: 'Live Slave Devices Preview',
+      consoleTitle: 'Live Activity Console • Android Farm Studio v1.1.0 • © dordar',
+      clearLogBtn: 'Clear',
+      emptyDevices: 'No Android devices found. Connect devices via USB with USB Debugging enabled and click Refresh.',
+      offlineDevice: 'Device Offline',
+      selectedCount: '{sel} / {online} selected',
+      targetsCount: '{n} target(s)',
+      noSlaves: 'No other devices selected for sync.',
+      editTitle: 'Edit Device Details',
+      editNumLbl: 'Device Number (from 1):',
+      editNameLbl: 'Custom Name:',
+      editNotesLbl: 'Notes:',
+      saveBtn: 'Save Changes',
+      fieldsModalTitle: 'Select Device Card Display Fields',
+      doneBtn: 'Done',
+      sendBtn: 'Send',
+      makeMasterBtn: 'Set Master',
+      // Inspector Tabs
+      inspScreen: 'Live Screen',
+      inspFiles: 'File Explorer',
+      inspInfo: 'Device Info',
+      inspLogs: 'Logs (Logcat)',
+      filesUp: 'Up',
+      filesUpload: 'Upload File',
+      filesRefresh: 'Refresh',
+      filesEmpty: 'Folder is empty',
+      logsRefresh: 'Refresh',
+      logsAuto: 'Auto',
+      logsClear: 'Clear',
+      // Help Modal
+      helpTitle: 'Help & Getting Started — Android Farm Studio',
+      helpIntroTitle: 'What is Android Farm Studio?',
+      helpIntroBody: 'Android Farm Studio is a standalone, Docker-free control center for managing multiple Android devices simultaneously over USB. It streams live 30 FPS screens, supports direct touch & Master→Slaves mirroring, bulk APK installation, Wi-Fi/VPN sharing, File Explorer, Device Info, and Logcat.',
+      helpUsbTitle: 'How to Enable USB Debugging on Android',
+      helpUsbSteps: [
+        'Open Settings → About Phone and tap "Build Number" (or MIUI Version) 7 times until Developer Mode is enabled.',
+        'Go to Settings → System → Developer Options (or Additional Settings → Developer Options).',
+        'Enable "USB Debugging".',
+        'On Xiaomi / MIUI / HyperOS / Oppo devices, also enable "Install via USB" and "USB Debugging (Security settings)" so touch control and APK installs work smoothly.',
+        'Connect your phone via USB cable and tap "Always allow from this computer" on the RSA prompt.',
+      ],
+      helpTipsTitle: 'Pro Tips',
+      helpTips: [
+        'Drag the blue corner handle on any device card to resize all screens at once.',
+        'Click the Zoom icon on any device to open the full Device Inspector (Live Screen, File Explorer, Info, Logs).',
+        'Use "Enable PC VPN" (port 8888) for Chrome/HTTP apps and "Apply VPN to Telegram (SOCKS5 :8889)" for Telegram.',
+        'Device numbers (#1, #2, ...) are saved permanently even if a phone disconnects. Use "Reset #" to re-number online devices.',
+      ],
+      // Donate Modal
+      donateTitle: 'Support Android Farm Studio (© dordar)',
+      donateDesc: 'Android Farm Studio is free and open-source. If this tool saves you time, you can support ongoing development using USDT below:',
+      copyBtn: 'Copy',
+      copiedToast: 'Address copied to clipboard!',
+      // Welcome / First-Run Modal
+      welcomeTitle: 'Welcome to Android Farm Studio',
+      welcomeDesc: 'Choose your preferred language and theme to get started. You can change these anytime from the top bar.',
+      welcomeLang: 'Language:',
+      welcomeTheme: 'Theme:',
+      themeDark: 'Dark',
+      themeLight: 'Light',
+      welcomeStart: 'Start Using Studio',
+      // Dynamic Toast & Log Messages
+      noDeviceSelTitle: 'No devices selected',
+      noDeviceSelDesc: 'Select at least one online device first.',
+      runningLabel: 'Running {label}...',
+      onDevicesCount: 'On {n} device(s)',
+      doneOkTitle: '{label} completed',
+      doneOkDesc: '{ok} device(s) succeeded',
+      doneErrTitle: '{label} failed',
+      doneErrDesc: '{fail} error(s) — {err}',
+      donePartialTitle: '{label} partially completed',
+      donePartialDesc: '{ok} succeeded, {fail} failed (see console)',
+      refreshingTitle: 'Refreshing...',
+      refreshingDesc: 'Checking devices and Public IPs',
+      savedDetails: 'Device details saved.',
+      resetConfirm: 'Re-number all online devices starting from 1 and clear offline entries?',
+      resetDoneTitle: 'Numbers reset',
+      resetDoneDesc: '{n} online device(s) numbered from 1.',
+      rebootConfirm: 'Reboot all selected devices?',
+      uninstallConfirm: 'Uninstall {pkg} from all selected devices?',
+      noApkTitle: 'No APK selected',
+      noApkDesc: 'Please choose an .apk file first.',
+      installingApk: 'Installing {name}...',
+      pleaseWait: 'On {n} device(s) — please wait',
+      scanningWifi: 'Scanning Wi-Fi networks...',
+      wifiFound: 'Found {n} Wi-Fi network(s).',
+      appsLoaded: 'Loaded {n} app(s).',
+      enterSsid: 'Please enter a Wi-Fi SSID.',
+      enterUrl: 'Please enter a URL.',
+      enterPkg: 'Please enter a package name.',
+      enterText: 'Please enter some text.',
+      capturingShots: 'Capturing screenshots...',
+      shotsLabel: 'Bulk Screenshot',
+      downloadLbl: 'Download',
+      deleteLbl: 'Delete',
+      deleteFileConfirm: 'Delete {path} from device?',
+      fileUploaded: 'File uploaded to {path}',
+      fileDeleted: 'Deleted {path}',
+      // Placeholders
+      phSearch: 'Search number, name or serial...',
+      phSsid: 'Wi-Fi Name (SSID)',
+      phPass: 'Password',
+      phBulkText: 'Enter text or vless:// config...',
+      phMasterText: 'Send text to Master & Slaves (Enter)...',
+      phZoomText: 'Send text to this device (Enter)...',
+      phLogFilter: 'Filter logs by keyword...',
+    },
     fa: {
-      brandSub: 'استریم زنده ۳۰ FPS • Minitouch • © dordar',
+      brandSub: 'استریم زنده ۳۰ FPS • کنترل گروهی • © dordar',
       tabGrid: 'صفحه دستگاه‌ها',
-      tabMaster: 'کنترل مادر (Master)',
+      tabMaster: 'کنترل مادر',
       devStatsBtn: 'مصرف گوشی‌ها',
       wakeAllBtn: 'روشن کردن صفحه',
+      helpBtn: 'راهنما',
+      donateBtn: 'حمایت مالی',
       sidebarTitle: 'پنل مدیریت گروهی',
       sidebarSub: 'اجرای همزمان',
       stabControls: 'اتصالات',
@@ -46,7 +227,7 @@
       launchBtn: 'اجرا',
       clearBtn: 'پاک‌سازی',
       uninstallBtn: 'حذف',
-      clipTitle: 'کلیپ‌بورد و تایپ همزمان (STFService)',
+      clipTitle: 'کلیپ‌بورد و تایپ همزمان',
       clipPasteBtn: 'کپی + پیست همزمان (فارسی/انگلیسی)',
       clipOnlyBtn: 'فقط کپی در کلیپ‌بورد',
       typeOnlyBtn: 'تایپ مستقیم',
@@ -55,6 +236,10 @@
       shotBtn: 'گرفتن اسکرین‌شات از همه',
       adbTitle: 'اجرای دستور ADB Shell همزمان',
       runBtn: 'اجرا',
+      chipBat: 'باتری',
+      chipIp: 'آی‌پی',
+      chipApps: 'اپ‌ها',
+      chipRes: 'رزولوشن',
       selectAll: 'انتخاب همه',
       deselectAll: 'لغو',
       onlineLbl: 'آنلاین',
@@ -68,9 +253,13 @@
       masterLbl: 'دستگاه مادر:',
       syncCheckLbl: 'تکرار همزمان روی همه دستگاه‌های انتخاب‌شده',
       slavesTitle: 'پیش‌نمایش زنده دستگاه‌های پیرو (Slaves)',
-      consoleTitle: 'گزارش زنده عملیات • © dordar',
+      consoleTitle: 'گزارش زنده عملیات • Android Farm Studio v1.1.0 • © dordar',
       clearLogBtn: 'پاک کردن',
-      emptyDevices: 'هیچ دستگاه اندرویدی متصل نیست. کابل USB را بررسی کنید و دکمه بروزرسانی را بزنید.',
+      emptyDevices: 'هیچ دستگاه اندرویدی متصل نیست. کابل USB و USB Debugging را بررسی کرده و بروزرسانی را بزنید.',
+      offlineDevice: 'دستگاه آفلاین',
+      selectedCount: '{sel} از {online} انتخاب‌شده',
+      targetsCount: '{n} دستگاه هدف',
+      noSlaves: 'دستگاه پیروی دیگری انتخاب نشده است.',
       editTitle: 'ویرایش مشخصات دستگاه',
       editNumLbl: 'شماره دستگاه (از ۱):',
       editNameLbl: 'نام دلخواه:',
@@ -79,128 +268,153 @@
       fieldsModalTitle: 'انتخاب فیلدهای نمایشی کارت دستگاه‌ها',
       doneBtn: 'تأیید و بستن',
       sendBtn: 'ارسال',
+      makeMasterBtn: 'مادر کن',
+      inspScreen: 'صفحه زنده',
+      inspFiles: 'مدیریت فایل (File Explorer)',
+      inspInfo: 'مشخصات (Info)',
+      inspLogs: 'لاگ‌ها (Logcat)',
+      filesUp: 'پوشه قبل',
+      filesUpload: 'آپلود فایل',
+      filesRefresh: 'بروزرسانی',
+      filesEmpty: 'این پوشه خالی است',
+      logsRefresh: 'بروزرسانی',
+      logsAuto: 'خودکار',
+      logsClear: 'پاک کردن',
+      helpTitle: 'راهنما و آموزش — Android Farm Studio',
+      helpIntroTitle: 'Android Farm Studio چیست؟',
+      helpIntroBody: 'یک مرکز کنترل کاملاً مستقل (بدون نیاز به داکر) برای مدیریت همزمان چندین دستگاه اندرویدی از طریق USB است. شامل استریم زنده ۳۰ فریم بر ثانیه، لمس مستقیم، همگام‌سازی مادر به پیروها، نصب گروهی APK، اشتراک VPN کامپیوتر، مدیریت فایل، مشخصات سخت‌افزاری و Logcat.',
+      helpUsbTitle: 'نحوه فعال کردن USB Debugging در اندروید',
+      helpUsbSteps: [
+        'وارد Settings ← About Phone (درباره تلفن) شوید و ۷ بار روی Build Number (یا MIUI Version) ضربه بزنید تا حالت برنامه‌نویس فعال شود.',
+        'وارد Settings ← Developer Options (گزینه‌های برنامه‌نویس) شوید.',
+        'گزینه USB Debugging را روشن کنید.',
+        'در گوشی‌های شیائومی / اوپو / MIUI، گزینه‌های Install via USB و USB Debugging (Security settings) را هم روشن کنید تا لمس و نصب اپ بدون خطا کار کند.',
+        'کابل USB را وصل کنید و روی پیام گوشی تیک Always allow from this computer را بزنید و تأیید کنید.',
+      ],
+      helpTipsTitle: 'نکات کاربردی',
+      helpTips: [
+        'گوشه آبی پایین هر کارت گوشی را با موس بکشید تا سایز همه اسکرین‌ها همزمان تغییر کند.',
+        'روی آیکون بزرگنمایی هر گوشی بزنید تا به صفحه زنده، File Explorer، مشخصات کامل (Info) و Logcat دسترسی داشته باشید.',
+        'برای کروم و مرورگرها از «فعال‌سازی VPN سیستم» (پورت 8888) و برای تلگرام از دکمه «SOCKS5 :8889» استفاده کنید.',
+        'شماره گوشی‌ها (#1، #2، ...) دائمی ذخیره می‌شود؛ برای شماره‌گذاری مجدد، دکمه «ریست شماره‌ها» را بزنید.',
+      ],
+      donateTitle: 'حمایت مالی از Android Farm Studio (© dordar)',
+      donateDesc: 'این نرم‌افزار رایگان و متن‌باز است. اگر برایتان کاربردی بوده، می‌توانید از توسعه نسخه‌های بعدی با USDT حمایت کنید:',
+      copyBtn: 'کپی آدرس',
+      copiedToast: 'آدرس ولت در کلیپ‌بورد کپی شد!',
+      welcomeTitle: 'به Android Farm Studio خوش آمدید',
+      welcomeDesc: 'زبان و تم دلخواه خود را انتخاب کنید (هر زمان از نوار بالا قابل تغییر است).',
+      welcomeLang: 'زبان:',
+      welcomeTheme: 'تم ظاهری:',
+      themeDark: 'تیره (شب)',
+      themeLight: 'روشن (روز)',
+      welcomeStart: 'شروع کار',
+      noDeviceSelTitle: 'دستگاهی انتخاب نشده',
+      noDeviceSelDesc: 'ابتدا حداقل یک دستگاه آنلاین را انتخاب کنید.',
+      runningLabel: 'در حال اجرای {label}...',
+      onDevicesCount: 'روی {n} دستگاه',
+      doneOkTitle: '{label} با موفقیت انجام شد',
+      doneOkDesc: '{ok} دستگاه موفق',
+      doneErrTitle: 'خطا در {label}',
+      doneErrDesc: '{fail} خطا — {err}',
+      donePartialTitle: '{label} نیمه‌تمام',
+      donePartialDesc: '{ok} موفق، {fail} خطا (گزارش را ببینید)',
+      refreshingTitle: 'در حال بروزرسانی...',
+      refreshingDesc: 'بررسی دستگاه‌ها و آی‌پی واقعی',
+      savedDetails: 'مشخصات دستگاه ذخیره شد.',
+      resetConfirm: 'شماره همه دستگاه‌های آنلاین از ۱ مرتب شود و آفلاین‌های قدیمی پاک شوند؟',
+      resetDoneTitle: 'شماره‌ها بازنشانی شد',
+      resetDoneDesc: '{n} دستگاه آنلاین از ۱ شماره‌گذاری شدند.',
+      rebootConfirm: 'همه دستگاه‌های انتخاب‌شده ریستارت شوند؟',
+      uninstallConfirm: 'اپ {pkg} از همه دستگاه‌های انتخاب‌شده حذف شود؟',
+      noApkTitle: 'فایلی انتخاب نشده',
+      noApkDesc: 'ابتدا یک فایل .apk انتخاب کنید.',
+      installingApk: 'در حال نصب {name}...',
+      pleaseWait: 'روی {n} دستگاه — لطفاً صبر کنید',
+      scanningWifi: 'در حال اسکن شبکه‌های وای‌فای...',
+      wifiFound: '{n} شبکه وای‌فای پیدا شد.',
+      appsLoaded: '{n} اپلیکیشن بارگذاری شد.',
+      enterSsid: 'نام وای‌فای (SSID) را وارد کنید.',
+      enterUrl: 'آدرس لینک را وارد کنید.',
+      enterPkg: 'نام پکیج اپ را وارد کنید.',
+      enterText: 'متنی وارد نشده است.',
+      capturingShots: 'در حال گرفتن اسکرین‌شات...',
+      shotsLabel: 'اسکرین‌شات همزمان',
+      downloadLbl: 'دانلود',
+      deleteLbl: 'حذف',
+      deleteFileConfirm: 'فایل {path} از گوشی حذف شود؟',
+      fileUploaded: 'فایل در {path} آپلود شد',
+      fileDeleted: '{path} حذف شد',
       phSearch: 'جستجو شماره، نام یا سریال...',
       phSsid: 'نام وای‌فای (SSID)',
       phPass: 'رمز عبور',
-      phBulkText: 'متن فارسی یا انگلیسی...',
+      phBulkText: 'متن فارسی، انگلیسی یا لینک vless://...',
       phMasterText: 'ارسال متن به مادر و پیروها (Enter)...',
       phZoomText: 'ارسال متن به این گوشی (Enter)...',
-    },
-    en: {
-      brandSub: 'Live 30 FPS Stream • Minitouch • © dordar',
-      tabGrid: 'Devices Grid',
-      tabMaster: 'Master Sync Control',
-      devStatsBtn: 'Device CPU/RAM',
-      wakeAllBtn: 'Wake Screens',
-      sidebarTitle: 'Bulk Control Panel',
-      sidebarSub: 'Parallel actions',
-      stabControls: 'Controls',
-      stabApps: 'Apps',
-      stabClip: 'Clipboard',
-      stabTools: 'Tools',
-      vpnTitle: 'Share PC Internet & VPN (USB Proxy)',
-      portLabel: 'Port:',
-      vpnOnBtn: 'Enable PC VPN',
-      vpnOffBtn: 'Disable Proxy',
-      tgProxyBtn: 'Apply VPN to Telegram (SOCKS5 :8889)',
-      vpnHint: 'Port 8888 routes Chrome & HTTP apps through your PC VPN. For Telegram, click SOCKS5 and tap Connect on the phone.',
-      togglesTitle: 'Radios & Permissions',
-      wifiLabel: 'Wi-Fi',
-      btLabel: 'Bluetooth',
-      airLabel: 'Airplane Mode',
-      dataLabel: 'Mobile Data',
-      rotLabel: 'Auto-Rotate',
-      awakeLabel: 'Stay Awake',
-      onBtn: 'On',
-      offBtn: 'Off',
-      wifiJoinTitle: 'Bulk Wi-Fi Connect',
-      wifiScanBtn: 'Scan Networks',
-      wifiJoinBtn: 'Connect All',
-      navTitle: 'Navigation & Power',
-      rebootBtn: 'Bulk Reboot',
-      brightTitle: 'Screen Brightness',
-      applyBtn: 'Apply',
-      openUrlTitle: 'Open URL on All',
-      openBtn: 'Open',
-      apkTitle: 'Bulk APK Install',
-      apkDrop: 'Select or drop .apk file here',
-      apkInstallBtn: 'Install APK on Selected',
-      appsManageTitle: 'Manage Installed & System Apps (incl. Chrome)',
-      listBtn: 'List',
-      allSysApps: 'Show all system packages',
-      launchBtn: 'Launch',
-      clearBtn: 'Clear Data',
-      uninstallBtn: 'Uninstall',
-      clipTitle: 'Bulk Clipboard & Typing (STFService)',
-      clipPasteBtn: 'Copy + Paste to All (Unicode/RTL)',
-      clipOnlyBtn: 'Copy to Clipboard Only',
-      typeOnlyBtn: 'Direct Type',
-      enterBtn: 'Send Enter Key',
-      shotTitle: 'Bulk Screenshot',
-      shotBtn: 'Capture All Selected',
-      adbTitle: 'Bulk ADB Shell Command',
-      runBtn: 'Run',
-      selectAll: 'Select All',
-      deselectAll: 'Clear',
-      onlineLbl: 'Online',
-      offlineLbl: 'Offline',
-      fieldsBtn: 'Fields',
-      resetNumsBtn: 'Reset #',
-      sizeLbl: 'Size:',
-      sizeSm: 'S',
-      sizeMd: 'M',
-      sizeLg: 'L',
-      masterLbl: 'Master Device:',
-      syncCheckLbl: 'Mirror all actions to selected devices',
-      slavesTitle: 'Live Slave Devices Preview',
-      consoleTitle: 'Live Activity Console • © dordar',
-      clearLogBtn: 'Clear',
-      emptyDevices: 'No Android devices connected. Check USB cables and click Refresh.',
-      editTitle: 'Edit Device Details',
-      editNumLbl: 'Device Number (from 1):',
-      editNameLbl: 'Custom Name:',
-      editNotesLbl: 'Notes:',
-      saveBtn: 'Save Changes',
-      fieldsModalTitle: 'Select Device Card Display Fields',
-      doneBtn: 'Done',
-      sendBtn: 'Send',
-      phSearch: 'Search number, name or serial...',
-      phSsid: 'Wi-Fi Name (SSID)',
-      phPass: 'Password',
-      phBulkText: 'Enter text or vless:// config...',
-      phMasterText: 'Send text to Master & Slaves (Enter)...',
-      phZoomText: 'Send text to this device (Enter)...',
+      phLogFilter: 'فیلتر لاگ‌ها با کلمه کلیدی...',
     },
   };
 
-  function applyLang(lang) {
-    const l = lang === 'en' ? 'en' : 'fa';
-    const d = DICT[l];
-    document.documentElement.lang = l;
-    document.documentElement.dir = l === 'fa' ? 'rtl' : 'ltr';
-    localStorage.setItem('af_lang', l);
+  let currentLang = localStorage.getItem('af_lang') || 'en'; // Default: English!
+
+  window.getLang = () => currentLang;
+
+  window.t = function (key, vars = {}) {
+    const dict = DICT[currentLang] || DICT.en;
+    let val = dict[key] !== undefined ? dict[key] : DICT.en[key] ?? key;
+    if (typeof val === 'string') {
+      for (const [k, v] of Object.entries(vars)) {
+        val = val.replace(new RegExp(`\\{${k}\\}`, 'g'), String(v));
+      }
+    }
+    return val;
+  };
+
+  function renderHelpLists() {
+    const usbUl = document.getElementById('helpUsbList');
+    if (usbUl) {
+      const steps = window.t('helpUsbSteps');
+      if (Array.isArray(steps)) {
+        usbUl.innerHTML = steps.map((s) => `<li>${s}</li>`).join('');
+      }
+    }
+    const tipsUl = document.getElementById('helpTipsList');
+    if (tipsUl) {
+      const tips = window.t('helpTips');
+      if (Array.isArray(tips)) {
+        tipsUl.innerHTML = tips.map((s) => `<li>${s}</li>`).join('');
+      }
+    }
+  }
+
+  window.applyLang = function (lang) {
+    currentLang = lang === 'fa' ? 'fa' : 'en';
+    const d = DICT[currentLang];
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+    localStorage.setItem('af_lang', currentLang);
 
     const langBtn = document.getElementById('langToggleBtn');
-    if (langBtn) langBtn.textContent = l === 'fa' ? 'EN' : 'فا';
+    if (langBtn) langBtn.textContent = currentLang === 'fa' ? 'EN' : 'فا';
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
-      if (d[key] !== undefined) el.textContent = d[key];
+      if (typeof d[key] === 'string') el.textContent = d[key];
     });
     document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
       const key = el.getAttribute('data-i18n-ph');
-      if (d[key] !== undefined) el.setAttribute('placeholder', d[key]);
+      if (typeof d[key] === 'string') el.setAttribute('placeholder', d[key]);
     });
-  }
+    renderHelpLists();
+    if (typeof window.onLangChanged === 'function') window.onLangChanged(currentLang);
+  };
 
   window.addEventListener('DOMContentLoaded', () => {
-    const saved = localStorage.getItem('af_lang') || 'fa';
-    applyLang(saved);
+    window.applyLang(currentLang);
     const btn = document.getElementById('langToggleBtn');
     if (btn) {
       btn.addEventListener('click', () => {
-        const cur = localStorage.getItem('af_lang') || 'fa';
-        applyLang(cur === 'fa' ? 'en' : 'fa');
+        window.applyLang(currentLang === 'en' ? 'fa' : 'en');
       });
     }
   });
