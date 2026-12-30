@@ -641,17 +641,25 @@ class MinitouchClient {
     this.maxY = 1280;
     this.maxPressure = 50;
     this.ready = false;
+    this.unsupported = false;
     this.connecting = null;
     this.socketName = `minitouch_bp_${serial.replace(/[^a-zA-Z0-9]/g, '').slice(-8)}`;
   }
 
   async ensureConnected() {
+    if (this.unsupported) return false;
     if (this.ready && this.sock && !this.sock.destroyed) return true;
     if (this.connecting) return this.connecting;
 
     this.connecting = (async () => {
       try {
         const meta = await getDeviceMeta(this.serial);
+        // On Android 10+ (SDK >= 29), SELinux blocks minitouch from /dev/input;
+        // use universal fast `adb shell input tap/swipe` (~90ms, works on ALL brands/models!).
+        if (meta.sdk && Number(meta.sdk) >= 29) {
+          this.unsupported = true;
+          return false;
+        }
         if (meta.abi) await ensureMinitouchInstalled(this.serial, meta.abi).catch(() => {});
         // Launch our own dedicated minitouch instance so it NEVER conflicts with STF!
         await runAdb(
@@ -659,11 +667,20 @@ class MinitouchClient {
           3000
         ).catch(() => {});
 
+        let blockedBySelinux = false;
         this.proc = spawn(
           ADB,
           ['-s', this.serial, 'shell', `/data/local/tmp/minitouch -n ${this.socketName}`],
           { windowsHide: true }
         );
+        const checkUnsupported = (chunk) => {
+          const text = chunk.toString('utf8');
+          if (/using Android InputManager|Unable to find a suitable touch device|Permission denied/i.test(text)) {
+            blockedBySelinux = true;
+          }
+        };
+        this.proc.stderr.on('data', checkUnsupported);
+        this.proc.stdout.on('data', checkUnsupported);
         this.proc.on('exit', () => {
           this.ready = false;
           this.proc = null;
@@ -672,6 +689,10 @@ class MinitouchClient {
         let conn = null;
         for (let attempt = 0; attempt < 12; attempt++) {
           await new Promise((r) => setTimeout(r, 100));
+          if (blockedBySelinux) {
+            this.unsupported = true;
+            throw new Error('minitouch blocked by SELinux — using universal input');
+          }
           try {
             conn = await openAdbLocalSocket(this.serial, `localabstract:${this.socketName}`, 1500);
             break;
@@ -679,7 +700,7 @@ class MinitouchClient {
             // retry
           }
         }
-        if (!conn) throw new Error('minitouch socket not ready');
+        if (!conn || blockedBySelinux) throw new Error('minitouch socket not ready');
 
         const { socket, leftover } = conn;
         this.sock = socket;
@@ -2096,7 +2117,7 @@ process.on('SIGINT', () => {
 server.listen(PORT, '0.0.0.0', () => {
   console.log('');
   console.log('==============================================================');
-  console.log('  Android Farm Studio v1.1.0  |  Copyright (c) 2026 dordar');
+  console.log('  Android Farm Studio v1.1.1  |  Copyright (c) 2026 dordar');
   console.log('==============================================================');
   console.log(`  Web Dashboard : http://127.0.0.1:${PORT}/`);
   console.log(`  HTTP Proxy    : 127.0.0.1:${PROXY_PORT} (PC Internet & VPN)`);
